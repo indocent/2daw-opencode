@@ -26,6 +26,6 @@ Fes servir `opencode run "..."` per a scripts i CI: imprimeix la resposta sense 
 
 ```bash
 opencode run --model opencode/big-pickle \
-  --file README.md \
+  --file exemple_2.md \
   "Busca faltes d'ortografia en aquest fitxer i proposa les correccions"
 ```
