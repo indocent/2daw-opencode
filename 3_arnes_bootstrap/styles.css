@@ -1,0 +1,64 @@
+:root {
+  --bs-primary: #2563eb;
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-body-bg: #f8fafc;
+  --bs-body-color: #222;
+  --bs-heading-color: #0f172a;
+  --bs-border-color: #e2e8f0;
+  --brand-dark: #0f172a;
+}
+
+/* Bootstrap compila els colors dels botons a valors literals, així que
+   cal redefinir les variables del component per mantenir el blau de marca. */
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: #1d4ed8;
+  --bs-btn-hover-border-color: #1d4ed8;
+  --bs-btn-active-bg: #1e40af;
+  --bs-btn-active-border-color: #1e40af;
+  --bs-btn-disabled-bg: var(--bs-primary);
+  --bs-btn-disabled-border-color: var(--bs-primary);
+  --bs-btn-focus-shadow-rgb: 37, 99, 235;
+}
+
+.bg-hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  padding-block: 5rem;
+}
+
+@media (max-width: 575.98px) {
+  .bg-hero {
+    padding-block: 3rem;
+  }
+}
+
+.hero-badge {
+  background-color: #bfdbfe;
+  color: #1e40af;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.site-footer {
+  background-color: var(--brand-dark);
+  color: #94a3b8;
+}
+
+/* Àrees tàctils de la navegació: mínim 44 px. */
+.navbar-brand,
+.navbar-toggler {
+  min-height: 44px;
+}
+
+.navbar .nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Evita que la navbar sticky tapi els títols en saltar a un àncora. */
+section[id] {
+  scroll-margin-top: 5rem;
+}
