@@ -1,6 +1,6 @@
 # 1. Primer Exemple 
 
-Partim de **2_arnes_html**. Fes una copia de la carpeta i digali **3_arnes_bootstrap_test"
+Partim de **2_arnes_primer_exemple**. Fes una copia de la carpeta i digali **3_arnes_bootstrap**
 
 Amb **Plan**:
 
@@ -29,4 +29,4 @@ Amb **Build**:
 * Genera un README.md explicant breument com fer servir aquest arnés per modificar la web. Ha d'estar orientat a un usuari bàsic, que no modificarà l'arnès i ha d'explicar pas per pas com fer un canvi i validar-lo.
 * Modifica el README.md. L'usuari farà servir Visual Code per veure els screenshots i visualitzar la web amb el plugin de Live Server.
 
-En el meu cas, he generat l'arnès **3_arnes_bootstrap**.
+En el meu cas, he generat l'arnès **3_arnes_bootstrap_finalitzat**.
