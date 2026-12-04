@@ -1,67 +1,66 @@
-# Prompts per construir l'arnès de Nimbus
+# 2. Segon exemple: prompts per construir l'arnès del projecte
 
 ## Objectiu final
 
-Aquesta lliçó no consisteix a demanar a un model que faci una landing d'una tirada. L'objectiu és que l'alumnat aprengui a **configurar un arnès d'OpenCode** i a **treballar-hi per fases**, amb models gratuïts o petits i sense carregar-los amb context innecessari.
+En aquesta lliçó no demanaràs a un model que faci una landing d'una tirada. L'objectiu és que aprenguis a **configurar un arnès d'OpenCode** i a **treballar-hi per fases**, amb models gratuïts o petits i sense carregar-los amb context innecessari.
 
-En acabar, `5_arnes_tailwind` ha de ser un **kit de treball** que contingui:
+La carpeta de treball no ve feta: la crearàs copiant `4_arnes_segon_exemple` i anomenant la còpia `5_arnes_tailwind`.
+
+En acabar, hauràs de tenir `5_arnes_tailwind` com un **kit de treball** que contingui:
 
 - l'encàrrec (`ENCARREC.md`) i els materials (`mockup.svg`, `public/`);
 - l'arnès configurat (`opencode.json`, `AGENTS.md`, `SPEC.md`, `FASES.md`, `BASE.md`);
 - l'agent constructor, les ordres i la skill;
 - els scripts de validació;
-- la guia de l'alumnat (`README.md`).
+- la guia d'ús (`README.md`).
 
-No hi ha d'haver `package.json`, `vite.config.js`, `index.html`, `src/`, `node_modules/` ni `dist/`: la base la crearà l'alumnat amb `/base` a la fase 0.
 
-La carpeta de treball no ve feta: es crea copiant `4_arnes_segon_exemple` i anomenant la còpia `5_arnes_tailwind`.
-
-L'objectiu d'aprenentatge és entendre:
+Al llarg del procés entendràs:
 
 - què és el model, l'agent i l'arnès;
 - com els permisos limiten el que pot fer l'agent;
 - com una ordre converteix una tasca en un prompt estable;
 - com una skill carrega instruccions només quan cal;
 - com la validació determinista (build, enllaços, captures, consola) és més fiable que preguntar al model «ho has fet bé?»;
-- com es treballa en fases curtes, amb revisió humana i commits petits.
+- com treballar en fases curtes, amb revisió humana i commits petits.
 
-La landing de Nimbus és el vehicle; l'arnès és el que s'emporten.
+La landing de Nimbus és el vehicle; l'arnès és el que t'emportes.
 
-## Com volem que quedi configurat l'arnès
+## Com vols que quedi configurat l'arnès
 
 | Capa | Decisió |
 |---|---|
-| Model | Es manté `deepseek/deepseek-flash`. No es canvia el model, els proveïdors ni les claus. |
+| Model | Es manté `deepseek/deepseek-flash`. No canviïs el model, els proveïdors ni les claus. |
 | Agent principal | `constructor`, `steps: 24`, permisos mitjans: pot editar `package.json`, `vite.config.js`, les 3 HTML, `src/*` i `public/*`. No pot tocar l'arnès, els scripts ni els documents. |
 | Agent de revisió | El `plan` integrat, via `/qa`. No edita fitxers. |
 | Ordres | `/base` (fase 0), `/fase <n>` (1-6), `/arregla <problema>`, `/qa`. |
 | Instruccions | `AGENTS.md` curt; `SPEC.md` amb ids, hooks, paleta i criteris; `FASES.md` amb 8 fases; `BASE.md` amb la recepta exacta de Vite/Tailwind. |
 | Skill | `disseny-nimbus`, només per a les fases de disseny; es carrega sota demanda. |
-| Validació | `check.mjs` (bàsic i `--final`), `capture.mjs`, `screenshots.sh`. El model llegeix text; la persona mira les imatges. |
+| Validació | `check.mjs` (bàsic i `--final`), `capture.mjs`, `screenshots.sh`. El model llegeix text; tu mires les imatges. |
 | Permisos | Shell només per a `npm install`, `npm ci`, `npm run build/check/shots/qa`, `node scripts/*` i Git de lectura. Sense web, sense subagents, sense commit. |
 | Context | Sense MCP, sense plugins, sense CDN, sense imatges remotes. Una fase per sessió. |
 | Lliurament | Arnès + guia; cap scaffold ni solució completa dins del repositori. |
 
-L'arnès ha de ser **prou estret perquè un model petit no es perdi** i **prou complet perquè l'alumnat pugui acabar l'encàrrec**. La complexitat viu als fitxers de configuració i als scripts; l'alumnat només ha de recordar quatre ordres.
+L'arnès ha de ser **prou estret perquè un model petit no es perdi** i **prou complet perquè puguis acabar l'encàrrec**. La complexitat viu als fitxers de configuració i als scripts; tu només has de recordar quatre ordres.
 
-## Com el farem servir per dur a terme l'encàrrec
+## Com el faràs servir per dur a terme l'encàrrec
 
 El flux és sempre el mateix:
 
-1. **Llegir i planificar.** L'alumnat llegeix `ENCARREC.md`, `SPEC.md` i `FASES.md`. Si vol, obre una sessió en Plan i demana un pla, però no deixa que el model construeixi tota la web.
-2. **Fase 0 — `/base`.** L'agent crea la base Vite + Tailwind seguint `BASE.md`, executa `npm install` i `npm run check`. La persona revisa el diff i comprova que el build surt.
-3. **Fases 1-6 — `/fase n`.** Una sessió nova per fase. L'agent implementa només aquella fase, executa `npm run check` i retorna el resum. La persona revisa el diff, executa `npm run shots`, mira les captures i fa commit.
-4. **Correccions — `/arregla`.** Si una fase no compleix el criteri, es corregeix només aquell defecte, sense refactoritzar.
-5. **QA final — `/qa`.** L'agent Plan executa `npm run qa`, llegeix `manifest.txt` i retorna problemes per gravetat. La persona revisa les captures, prova el teclat i el formulari, i fa el commit final.
+1. **Llegir i planificar.** Llegeixes `ENCARREC.md`, `SPEC.md` i `FASES.md`. Si vols, obre una sessió en Plan i demana un pla, però no deixis que el model construeixi tota la web.
+2. **Fase 0 — `/base`.** L'agent crea la base Vite + Tailwind seguint `BASE.md`, executa `npm install` i `npm run check`. Revisa el diff i comprova que el build surt.
+3. **Fases 1-6 — `/fase n`.** Una sessió nova per fase. L'agent implementa només aquella fase, executa `npm run check` i retorna el resum. Revisa el diff, executa `npm run shots`, mira les captures i fes commit.
+4. **Correccions — `/arregla`.** Si una fase no compleix el criteri, corregeix només aquell defecte, sense refactoritzar.
+5. **QA final — `/qa`.** L'agent Plan executa `npm run qa`, llegeix `manifest.txt` i retorna problemes per gravetat. Revisa les captures, prova el teclat i el formulari, i fes el commit final.
 
 Repartiment de responsabilitats:
 
-| L'agent fa | La persona fa |
+| L'agent fa | Tu fas |
 |---|---|
-| Llegeix els documents i implementa la fase. | Revisa el diff i decideix si és acceptable. |
-| Executa `npm run check` i corregeix errors. | Executa les comprovacions que calgui repetir. |
-| Genera les captures i el manifest. | Mira les imatges i valora el resultat visual. |
-| Retorna un resum curt. | Fa els commits i decideix si continua o atura. |
+| Llegeix els documents i implementa la fase. | Revisa el diff i decideixes si és acceptable. |
+| Executa `npm run check` i corregeix errors. | Executes les comprovacions que calgui repetir. |
+| Genera les captures i el manifest. | Mires les imatges i valores el resultat visual. |
+| Retorna un resum curt. | Fas els commits i decideixes si continues o atures. |
 
 Criteri d'acabat de l'encàrrec:
 
@@ -74,9 +73,9 @@ Criteri d'acabat de l'encàrrec:
 - Peu amb logo, eslògan, legals, contacte i copyright 2026.
 - 320-1440 sense desbordament; teclat i focus correctes.
 - Build reproduïble, sense URLs externes en execució i sense errors de consola.
-- `npm run qa` verd i captures revisades per una persona.
+- `npm run qa` verd i captures revisades per tu.
 
-I una regla que ho resumeix: **el model proposa i executa; la persona valida i decideix.**
+I una regla que ho resumeix: **el model proposa i executa; tu validas i decideixes.**
 
 ## Com fer servir aquest document
 
@@ -462,7 +461,7 @@ Frontmatter:
 - agent: plan
 
 Cos:
-Fes la revisió final de la landing. No editessis cap fitxer.
+Fes la revisió final de la landing. No editis cap fitxer.
 1. Executa `npm run qa`.
 2. Llegeix `screenshots/latest/manifest.txt`.
 3. Revisa el codi i comprova els criteris de la fase 7 de FASES.md i l'ENCARREC.
@@ -653,11 +652,11 @@ Comprova i retorna OK/FALLA:
 No facis commit.
 ```
 
-**Comprovació:** tot OK; el repo queda a punt per a l'alumnat.
+**Comprovació:** tot OK; el repo queda a punt perquè hi treballis.
 
 ---
 
-# Fase D — Guia de l'alumnat
+# Fase D — Guia d'ús
 
 ## D1 · `README.md`: context i funcionament
 
@@ -731,9 +730,9 @@ Què no has de fer:
 
 ---
 
-# Prompts d'ús per a l'alumnat
+# Prompts d'ús per a tu
 
-Aquests no construeixen l'arnès; són les ordres que farà servir l'alumnat un cop tot estigui llest.
+Aquests no construeixen l'arnès; són les ordres que faràs servir un cop tot estigui llest.
 
 | Ordre | Quan | Prompt equivalent si falla la comanda |
 |---|---|---|
@@ -745,7 +744,7 @@ Aquests no construeixen l'arnès; són les ordres que farà servir l'alumnat un 
 | `/fase 5` | Testimoni i formulari | «Implementa només la fase 5 de FASES.md...» |
 | `/fase 6` | Legals | «Implementa només la fase 6 de FASES.md...» |
 | `/arregla ...` | Correcció puntual | «Corregeix només aquest problema: ... No refactoritzis. Executa npm run check.» |
-| `/qa` | Final | «Fes la revisió final amb npm run qa. No editessis cap fitxer. Llegeix el manifest i retorna problemes per gravetat.» |
+| `/qa` | Final | «Fes la revisió final amb npm run qa. No editis cap fitxer. Llegeix el manifest i retorna problemes per gravetat.» |
 
 ---
 
@@ -786,6 +785,6 @@ Afegeix al prompt: «No inventis seccions ni textos. Fes servir només SPEC.md i
 4. `B1-B5`: ordres i skill.
 5. `C1-C5`: check i captures.
 6. `C6-C7`: prova i auditoria.
-7. `D1-D3`: guia de l'alumnat.
+7. `D1-D3`: guia d'ús.
 
 No deixis que l'agent faci els commits: revisa el diff i fes-los tu.
