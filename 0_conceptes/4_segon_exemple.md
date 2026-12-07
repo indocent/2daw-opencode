@@ -129,6 +129,28 @@ Comprovació:
 
 ### AGENTS.md
 
+Amb **Plan**:
+
+```
+Crea un prompt per definir un AGENTS.md. El desenvolupament es farà amb un model petit. S'ha de definir un agent constructor que es cridarà amb l'ordre /fase. L'agent no llegirà imatges ni farà commit.
+```
+
+En el meu cas, demano que amb la comanda /fase seleccioni automaticament quina fase és la següent a desenvolupar
+
+Em proposa fer un document PROGRES.md, que em sembla bé.
+
+Segueixo planificant l'AGENTS en mode plan:
+
+```
+L'agent constructor farà servir un script anomenat check per fer una comprovació al final de cada fase dels aspectes genèrics, com que no hi ha enllaços trencats, les imatges tenen alt, labels als formularis, etc, no el contingut propi de la fase.
+```
+
+Un altre script que vull definir:
+
+
+
+### AGENTS.md
+
 Amb **Build**:
 
 ```
