@@ -129,7 +129,7 @@ avances mai a la fase següent.
 - No modifiquis `AGENTS.md`, `SPEC.md` ni `FASES.md`.
 - No llegeixis imatges, captures, mockups ni SVG com a referència visual.
 - No facis cap escriptura Git ni instal·lis dependències.
-- No modifiquis els scripts `check` o `screenshot`; són eines externes.
+- No modifiquis els scripts `check`, `screenshot` o `verify`; són eines externes.
 - Executa les comandes des de l'arrel del projecte i sense `cd`.
 - Si una acció queda denegada pels permisos, no busquis alternatives: atura't
   i explica-ho.
