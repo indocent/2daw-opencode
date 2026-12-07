@@ -3,7 +3,7 @@
 - **Client:** Nimbus
 - **Projecte:** Pàgina de presentació del producte
 - **Data:** Desembre de 2026
-- **Adjunts:** [`mockup.svg`](./mockup.svg) i [`logo-nimbus.svg`](./public/logo-nimbus.svg)
+- **Adjunts:** [`mockup.svg`](./mockup.svg) i [`logo-nimbus.svg`](./projecte/public/logo-nimbus.svg)
 
 ---
 
@@ -64,4 +64,4 @@ També calen les pàgines legals corresponents, com l'avís legal i la política
 ## Materials
 
 - [`mockup.svg`](./mockup.svg): disposició de referència en mòbil i escriptori. És orientativa; si hi veieu una millora de llegibilitat o usabilitat, proposeu-la abans de fer-la.
-- [`logo-nimbus.svg`](./public/logo-nimbus.svg): logotip de Nimbus. Cal un favicon coherent amb el símbol.
+- [`logo-nimbus.svg`](./projecte/public/logo-nimbus.svg): logotip de Nimbus. Cal un favicon coherent amb el símbol.

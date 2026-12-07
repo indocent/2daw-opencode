@@ -79,7 +79,8 @@ Recorda, git add & git commit abans d'avançar.
 Amb **Build**:
 
 ```
-Llegeix SPEC.md i crea un scaffold Vite 8.4.1 + Tailwind 4.3.5 multi-pàgina amb src/style.css, src/main.js, base './' i la paleta. Executa npm install i npm run build.
+Llegeix SPEC.md i crea un scaffold Vite 8.4.1 + Tailwind 4.3.5 multi-pàgina dins d'una subcarpeta projecte. Crea l'style.css, el main.js i la paleta. Executa npm install i npm run build.
+
 No facis cap secció ni modifiquis cap fitxer existent.
 ```
 
@@ -192,14 +193,54 @@ Amb **Build**:
 Defineix la ordre /fase per a que l'agent constructor implementi una fase
 ```
 
-Comprova que ha creat dins de `.opencode/commands` el fitxer `fase.md` i com ha modificat l'AGENTS.md.
+Comprova que ha creat dins de `.opencode/commands` el fitxer `fase.md`.
 
 ```
 Defineix la ordre /arregla per a que el constructor corregeixi un defecte concret sense refactoritzar
 ```
+
+Això és nou i potser provoca un canvi en AGENTS.md. Revisa'l si és el cas.
 
 Per últim, una ordre de *Quality Assurance*:
 
 ```
 Defineix la ordre /qa per a guiar la revisió final humana de build, captures, consola i accessibilitat.
 ```
+
+Revisem AGENTS.md per tenir en compte les dues noves comandes.
+
+```
+Actualitza @AGENTS.md amb les dues noves comandes
+```
+
+Comprovació: revisa els canvis al document AGENTS.md
+
+### PROGRES.md (si s'aplica en el teu cas)
+
+Amb **Build**:
+
+```
+Crea el PROGRES.md inicial
+```
+
+Comprovació: conté totes les fases.
+
+Important fer add/commit abans del següent apartat.
+
+### Revisió final
+
+Amb **Plan**:
+
+```
+Tenint en compte que l'objectiu és construir un arnès per a ser executat en un model petit, creus que cal afegir alguna cosa?
+```
+
+A mi em recomana crear una sola comanda `npm run verify` que faci build, check i screenshot.
+
+També crear la comanda `/valida`.
+
+I que afegeixi auditoria runtime dins de screenshot per comprovar desbordament horitzontal real a 320/768/1440, errors de consola, peticions fallides i recursos externs.
+
+### README.md
+
+

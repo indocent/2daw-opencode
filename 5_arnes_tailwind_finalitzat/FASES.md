@@ -1,12 +1,12 @@
 # FASES · Landing de Nimbus
 
-Punt de partida: l'scaffold Vite + Tailwind ja existeix (`package.json`, `vite.config.js`, `src/main.js`, `src/style.css`, tres HTML buits i els scripts `dev`/`stop`). Cada fase és una sessió; no se n'ha d'endur més d'una.
+Punt de partida: l'scaffold Vite + Tailwind ja existeix dins de `projecte/` (`package.json`, `vite.config.js`, `src/main.js`, `src/style.css`, tres HTML buits i els scripts `dev`/`stop`). Els camins de fitxers de les fases són relatius a `projecte/`. Cada fase és una sessió; no se n'ha d'endur més d'una.
 
 ## Fase 1 · Base funcional i shell compartit
 - **Objectiu:** deixar les tres pàgines navegables amb capçalera, contingut buit i peu comuns.
 - **Fitxers permesos:** `index.html`, `legal/avis-legal.html`, `legal/privacitat.html`, `src/style.css`, `src/main.js`.
-- **Tasques:** 1) completar `lang`, títol, meta viewport i favicon a les tres pàgines; 2) crear skip link, header amb logotip, nav i CTA, i `main`; 3) crear peu amb logotip, eslògan, enllaços legals/contacte i copyright 2026; 4) afegir a `style.css` contenidor, tipografia, espaiat i estats bàsics d'enllaços i botons; 5) comprovar que tots els enllaços interns existeixen.
-- **Acceptació:** `npm run build` genera les tres pàgines i tots els enllaços interns responen sense 404; header i peu es veuen correctes a 320 i 1440 px.
+- **Tasques:** 1) completar `lang`, títol, meta viewport i favicon a les tres pàgines; 2) crear skip link, header amb logotip, nav i CTA, i `main`; 3) crear seccions buides amb ids `#inici`, `#funcions`, `#preus`, `#testimoni` i `#contacte` perquè les àncores del nav resolguin; 4) crear peu amb logotip, eslògan, enllaços legals/contacte i copyright 2026; 5) afegir a `style.css` contenidor, tipografia, espaiat i estats bàsics d'enllaços i botons; 6) comprovar que tots els enllaços interns existeixen.
+- **Acceptació:** `npm run build` genera les tres pàgines, tots els enllaços interns i les àncores del nav responen sense 404; header i peu es veuen correctes a 320 i 1440 px.
 
 ## Fase 2 · Capçalera sticky i menú mòbil
 - **Objectiu:** fer operable la navegació en mòbil i donar estat visual a la capçalera en desplaçar-se.
@@ -17,31 +17,31 @@ Punt de partida: l'scaffold Vite + Tailwind ja existeix (`package.json`, `vite.c
 ## Fase 3 · Hero
 - **Objectiu:** construir la primera secció de la landing amb el missatge i els CTA principals.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) crear la secció `#inici` amb etiqueta curta, `h1` i text de suport; 2) afegir els botons «Demana una demo» i «Veure funcions» amb àncores; 3) maquetar les tres xifres destacades; 4) inserir la imatge de producte des de `placehold.co` amb `alt` i dimensions; 5) adaptar l'espaiat i l'apilament a mòbil.
+- **Tasques:** 1) crear o omplir la secció `#inici` amb etiqueta curta, `h1` i text de suport; 2) afegir els botons «Demana una demo» i «Veure funcions» amb àncores; 3) maquetar les tres xifres destacades; 4) inserir la imatge de producte des de `placehold.co` amb `alt` i dimensions; 5) adaptar l'espaiat i l'apilament a mòbil.
 - **Acceptació:** a 320, 768 i 1440 px la secció no desborda; els CTA porten a `#contacte` i `#funcions`; la imatge carrega i té text alternatiu.
 
 ## Fase 4 · Funcions
 - **Objectiu:** presentar les tres capacitats del producte amb targetes clares.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) crear la secció `#funcions` amb títol i introducció; 2) afegir tres targetes amb títol i descripció de farciment; 3) incloure icones SVG en línia amb `aria-hidden`; 4) muntar la graella d'una a tres columnes; 5) ajustar l'ancoratge perquè el header sticky no tapi el títol.
+- **Tasques:** 1) crear o omplir la secció `#funcions` amb títol i introducció; 2) afegir tres targetes amb títol i descripció de farciment; 3) incloure icones SVG en línia amb `aria-hidden`; 4) muntar la graella d'una a tres columnes; 5) ajustar l'ancoratge perquè el header sticky no tapi el títol.
 - **Acceptació:** es veuen exactament tres targetes, una columna per sota de 1024 px i tres columnes a partir de 1024 px; no hi ha icones externes i l'àncora deixa el títol visible.
 
 ## Fase 5 · Preus
 - **Objectiu:** comparar els tres plans i destacar el recomanat.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) crear la secció `#preus` amb títol i introducció; 2) afegir els plans Bàsic, Equip i Empresa amb preus del SPEC; 3) llistar característiques i CTA de cada pla; 4) destacar el pla central amb badge i vora; 5) igualar alçades i alineació en escriptori.
+- **Tasques:** 1) crear o omplir la secció `#preus` amb títol i introducció; 2) afegir els plans Bàsic, Equip i Empresa amb preus del SPEC; 3) llistar característiques i CTA de cada pla; 4) destacar el pla central amb badge i vora; 5) igualar alçades i alineació en escriptori.
 - **Acceptació:** els tres plans mostren els preus correctes, el central és visualment el recomanat i no hi ha desbordament entre 320 i 1440 px.
 
 ## Fase 6 · Testimoni
 - **Objectiu:** afegir una prova social breu i creïble.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) crear la secció `#testimoni`; 2) marcar la cita amb `blockquote`; 3) afegir nom, càrrec i empresa amb `figcaption`; 4) aplicar estil de targeta amb contrast suficient; 5) revisar l'ancoratge des del menú.
+- **Tasques:** 1) crear o omplir la secció `#testimoni`; 2) marcar la cita amb `blockquote`; 3) afegir nom, càrrec i empresa amb `figcaption`; 4) aplicar estil de targeta amb contrast suficient; 5) revisar l'ancoratge des del menú.
 - **Acceptació:** la cita és semàntica, es llegeix amb contrast AA i l'enllaç «Testimoni» del menú hi arriba sense quedar tapada.
 
 ## Fase 7 · Contacte: estructura
 - **Objectiu:** deixar el formulari complet i etiquetat, encara sense comportament.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) crear la secció `#contacte` amb títol i text; 2) muntar els camps nom, correu i missatge amb `label` associada; 3) afegir la nota de privacitat enllaçada; 4) crear `#form-estat` buit amb `role="status"`; 5) afegir el botó d'enviament i el layout responsive.
+- **Tasques:** 1) crear o omplir la secció `#contacte` amb títol i text; 2) muntar els camps nom, correu i missatge amb `label` associada; 3) afegir la nota de privacitat enllaçada; 4) crear `#form-estat` buit amb `role="status"`; 5) afegir el botó d'enviament i el layout responsive.
 - **Acceptació:** cada camp té etiqueta associada, la nota enllaça a `legal/privacitat.html`, `#form-estat` existeix buit i el formulari no desborda a 320 px.
 
 ## Fase 8 · Contacte: validació i confirmació
@@ -54,7 +54,7 @@ Punt de partida: l'scaffold Vite + Tailwind ja existeix (`package.json`, `vite.c
 - **Objectiu:** completar l'avís legal i la política de privacitat enllaçats.
 - **Fitxers permesos:** `legal/avis-legal.html`, `legal/privacitat.html`, `src/style.css`.
 - **Tasques:** 1) redactar les seccions de l'avís legal; 2) redactar les seccions de privacitat; 3) afegir l'enllaç de tornada a l'inici; 4) mantenir capçalera i peu coherents amb la landing; 5) revisar títols i metadades de cada pàgina.
-- **Acceptació:** les dues pàgines contenen totes les seccions del SPEC, s'hi arriba des del peu i des de la nota del formulari, i apareixen al `dist/` del build.
+- **Acceptació:** les dues pàgines contenen totes les seccions del SPEC, s'hi arriba des del peu i des de la nota del formulari, i apareixen a `projecte/dist/`.
 
 ## Fase 10 · Accessibilitat, responsive i moviment
 - **Objectiu:** polir l'experiència en tots els breakpoints sense afegir funcionalitats.
@@ -65,5 +65,5 @@ Punt de partida: l'scaffold Vite + Tailwind ja existeix (`package.json`, `vite.c
 ## Fase 11 · Validació final
 - **Objectiu:** verificar el lliurament complet sense introduir funcionalitats noves.
 - **Fitxers permesos:** cap de nou; només correccions puntuals si la validació detecta un defecte.
-- **Tasques:** 1) fer `npm ci` i `npm run build` des de zero; 2) servir `dist/` amb `npm run preview` i recórrer tots els enllaços; 3) provar menú i formulari només amb teclat; 4) comprovar Network i consola del navegador; 5) capturar les tres pàgines a 320, 768 i 1440 px; 6) repassar la llista d'acceptació del SPEC.
-- **Acceptació:** `npm ci && npm run build` acaba sense errors, les tres pàgines es generen, no hi ha enllaços trencats ni errors de consola i es compleixen tots els criteris del SPEC.
+- **Tasques:** 1) fer `npm --prefix projecte ci` i `npm run verify` des de zero; 2) servir `projecte/dist/` amb `npm run preview` i recórrer tots els enllaços; 3) provar menú i formulari només amb teclat; 4) comprovar Network i consola del navegador; 5) capturar les tres pàgines a 320, 768 i 1440 px; 6) repassar la llista d'acceptació del SPEC.
+- **Acceptació:** `npm --prefix projecte ci && npm run verify` acaba sense errors, les tres pàgines es generen, no hi ha enllaços trencats ni errors de consola i es compleixen tots els criteris del SPEC.

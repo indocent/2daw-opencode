@@ -56,7 +56,7 @@
 - Transicions curtes (150–250 ms) i respecte a `prefers-reduced-motion`.
 
 ## 8. Criteris d'acceptació
-- `npm run build` genera les tres pàgines a `dist/` sense errors; `npm run dev` funciona.
+- `npm run build` genera les tres pàgines a `projecte/dist/` sense errors; `npm run dev` funciona.
 - Sense desbordament horitzontal entre 320 i 1440 px; layout correcte a mòbil, tauleta i escriptori.
 - Navegació completa amb teclat, focus visible i ordre lògic; menú mòbil operable i anunciat correctament.
 - El formulari mostra errors i confirmació sense fer cap petició ni desar res.

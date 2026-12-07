@@ -17,6 +17,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const HARNESS = path.resolve(ROOT, '..')
 const DIST = path.join(ROOT, 'dist')
 const OUT = path.join(ROOT, 'screenshots', 'latest')
 const PAGES = ['index.html', 'legal/avis-legal.html', 'legal/privacitat.html']
@@ -41,7 +42,7 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8',
 }
 
-const relative = (file) => path.relative(ROOT, file)
+const relative = (file) => path.relative(HARNESS, file)
 
 function findChrome() {
   const candidates = [
@@ -149,6 +150,14 @@ function connectCdp(url) {
           socket.send(JSON.stringify({ id, method, params }))
         })
       },
+      on(method, handler) {
+        if (!listeners.has(method)) listeners.set(method, new Set())
+        listeners.get(method).add(handler)
+        return () => {
+          const set = listeners.get(method)
+          if (set) set.delete(handler)
+        }
+      },
       once(method) {
         return new Promise((resolveOnce) => {
           const handler = (params) => {
@@ -197,6 +206,30 @@ function connectCdp(url) {
 
     socket.addEventListener('open', () => resolve(api))
   })
+}
+
+function remoteValue(argument) {
+  if (!argument) return ''
+  if (argument.value !== undefined) return String(argument.value)
+  if (argument.unserializableValue !== undefined) return String(argument.unserializableValue)
+  if (argument.description !== undefined) return String(argument.description)
+  return String(argument.type ?? 'valor')
+}
+
+function isExternalResource(url, type, port) {
+  if (!/^(https?|wss?):/i.test(url)) return false
+  try {
+    const parsed = new URL(url)
+    const local = parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost'
+    if (local && parsed.port === String(port)) return false
+    const host = parsed.hostname
+    if (type === 'Image' && (host === 'placehold.co' || host.endsWith('.placehold.co'))) {
+      return false
+    }
+    return true
+  } catch {
+    return false
+  }
 }
 
 function withTimeout(promise, milliseconds, message) {
@@ -267,10 +300,10 @@ function stopChrome(chrome) {
 }
 
 async function main() {
-  if (!existsSync(DIST)) throw new Error('dist/ no existeix; executa npm run build')
+  if (!existsSync(DIST)) throw new Error(`${relative(DIST)} no existeix; executa npm run build`)
   for (const page of PAGES) {
     if (!existsSync(path.join(DIST, page))) {
-      throw new Error(`falta ${page} a dist/; executa npm run build`)
+      throw new Error(`falta ${page} a ${relative(DIST)}/; executa npm run build`)
     }
   }
 
@@ -315,9 +348,135 @@ async function main() {
     cdp = await connectCdp(target.webSocketDebuggerUrl)
     await cdp.send('Page.enable')
     await cdp.send('Runtime.enable')
+    await cdp.send('Network.enable')
+    await cdp.send('Log.enable')
+
+    const audit = {
+      console: [],
+      exceptions: [],
+      failed: [],
+      external: new Set(),
+      requests: new Map(),
+    }
+    const resetAudit = () => {
+      audit.console.length = 0
+      audit.exceptions.length = 0
+      audit.failed.length = 0
+      audit.external.clear()
+      audit.requests.clear()
+    }
+    const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 300)
+
+    cdp.on('Runtime.consoleAPICalled', ({ type, args }) => {
+      if (type !== 'error' && type !== 'assert') return
+      const text = clean(args.map(remoteValue).join(' '))
+      if (text) audit.console.push(text)
+    })
+    cdp.on('Runtime.exceptionThrown', ({ exceptionDetails }) => {
+      const text = clean(exceptionDetails.exception?.description ?? exceptionDetails.text)
+      if (text) audit.exceptions.push(text)
+    })
+    cdp.on('Log.entryAdded', ({ entry }) => {
+      if (entry.level !== 'error') return
+      const location = entry.url ? ` (${entry.url}:${(entry.lineNumber ?? 0) + 1})` : ''
+      const text = clean(`${entry.text}${location}`)
+      if (text) audit.console.push(text)
+    })
+    cdp.on('Network.requestWillBeSent', ({ requestId, request, type }) => {
+      audit.requests.set(requestId, { url: request.url, type })
+      if (isExternalResource(request.url, type, port)) {
+        audit.external.add(`${type}: ${request.url}`)
+      }
+    })
+    cdp.on('Network.responseReceived', ({ requestId, response, type }) => {
+      if (response.status < 400) return
+      const info = audit.requests.get(requestId) ?? { url: response.url, type }
+      audit.failed.push({
+        url: response.url || info.url,
+        type: info.type ?? type,
+        status: response.status,
+      })
+    })
+    cdp.on('Network.loadingFailed', ({ requestId, errorText, canceled, type }) => {
+      if (canceled || errorText === 'net::ERR_ABORTED') return
+      const info = audit.requests.get(requestId) ?? { url: requestId, type }
+      audit.failed.push({
+        url: info.url,
+        type: info.type ?? type,
+        error: errorText,
+      })
+    })
+
+    let auditCount = 0
+
+    const reportAudit = (page, viewport, overflow) => {
+      const label = `${page} @ ${viewport.width}px`
+      const seen = new Set()
+      const report = (kind, detail) => {
+        const key = `${kind}|${detail}`
+        if (seen.has(key)) return
+        seen.add(key)
+        auditCount += 1
+        console.log(`AUDIT ERROR ${label} · ${kind} · ${detail}`)
+      }
+
+      if (overflow?.error) report('overflow', overflow.error)
+      if (overflow?.overflow) {
+        const offenders = overflow.offenders?.length
+          ? ` · ${overflow.offenders.join('; ')}`
+          : ''
+        report('overflow', `scrollWidth ${overflow.scrollWidth} > clientWidth ${overflow.clientWidth}${offenders}`)
+      }
+      for (const message of audit.console) report('consola', message)
+      for (const message of audit.exceptions) report('excepció', message)
+      for (const request of audit.failed) {
+        const status = request.status ? `${request.status} ` : ''
+        const error = request.error ? `${request.error} ` : ''
+        report('petició', `${status}${error}${request.url}`)
+      }
+      for (const resource of audit.external) report('recurs extern', resource)
+    }
+
+    const overflowValue = async () => {
+      const evaluation = await withTimeout(cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const doc = document.documentElement;
+          const body = document.body;
+          const clientWidth = doc.clientWidth;
+          const scrollWidth = Math.max(doc.scrollWidth, body ? body.scrollWidth : 0);
+          const offenders = [];
+          if (scrollWidth > clientWidth + 1) {
+            for (const element of document.querySelectorAll('body *')) {
+              const rect = element.getBoundingClientRect();
+              if (rect.width > clientWidth + 1 || rect.right > clientWidth + 1 || rect.left < -1) {
+                const tag = element.tagName.toLowerCase();
+                const id = element.id ? '#' + element.id : '';
+                const classes = (element.getAttribute('class') || '').trim().split(/\\s+/)
+                  .filter(Boolean).slice(0, 2).map((name) => '.' + name).join('');
+                offenders.push(tag + id + classes + ' [' + Math.round(rect.left) + ',' + Math.round(rect.right) + ']');
+                if (offenders.length === 3) break;
+              }
+            }
+          }
+          return { clientWidth, scrollWidth, overflow: scrollWidth > clientWidth + 1, offenders };
+        })()`,
+        returnByValue: true,
+      }), 5000, 'temps d\'espera avaluant el desbordament')
+      if (evaluation.exceptionDetails) {
+        return {
+          overflow: false,
+          clientWidth: 0,
+          scrollWidth: 0,
+          offenders: [],
+          error: evaluation.exceptionDetails.text ?? 'error avaluant overflow',
+        }
+      }
+      return evaluation.result?.value ?? { overflow: false, clientWidth: 0, scrollWidth: 0, offenders: [] }
+    }
 
     for (const page of PAGES) {
       for (const viewport of VIEWPORTS) {
+        resetAudit()
         await cdp.send('Emulation.setDeviceMetricsOverride', {
           width: viewport.width,
           height: viewport.height,
@@ -329,6 +488,7 @@ async function main() {
         await navigate(cdp, url)
         await waitForAssets(cdp)
 
+        const overflow = await overflowValue()
         const metrics = await cdp.send('Page.getLayoutMetrics')
         const size = metrics.cssContentSize ?? metrics.contentSize
         const height = Math.min(20000, Math.max(viewport.height, Math.ceil(size.height)))
@@ -343,10 +503,16 @@ async function main() {
         const file = path.join(OUT, name)
         writeFileSync(file, Buffer.from(data, 'base64'))
         console.log(relative(file))
+        reportAudit(page, viewport, overflow)
       }
     }
 
-    console.log(`SCREENSHOT OK (${PAGES.length * VIEWPORTS.length} captures)`)
+    if (auditCount === 0) {
+      console.log(`SCREENSHOT OK (${PAGES.length * VIEWPORTS.length} captures, audit net)`)
+    } else {
+      console.log(`SCREENSHOT ERROR (${PAGES.length * VIEWPORTS.length} captures, ${auditCount} troballes d'auditoria)`)
+      process.exitCode = 1
+    }
   } finally {
     if (cdp) cdp.close()
     await stopChrome(chrome)

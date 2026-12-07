@@ -1,19 +1,17 @@
 {
-  "name": "nimbus-landing",
+  "name": "nimbus-harness",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "stop": "node scripts/stop.mjs",
-    "build": "vite build",
-    "check": "node scripts/check.mjs",
-    "screenshot": "node scripts/screenshot.mjs",
-    "preview": "vite preview"
+  "engines": {
+    "node": ">=22"
   },
-  "devDependencies": {
-    "@tailwindcss/vite": "4.3.5",
-    "tailwindcss": "4.3.5",
-    "vite": "8.4.1"
+  "scripts": {
+    "dev": "npm --prefix projecte run dev",
+    "stop": "npm --prefix projecte run stop",
+    "build": "npm --prefix projecte run build",
+    "preview": "npm --prefix projecte run preview",
+    "check": "npm --prefix projecte run check",
+    "screenshot": "npm --prefix projecte run screenshot",
+    "verify": "npm --prefix projecte run verify"
   }
 }

@@ -6,12 +6,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const HARNESS = path.resolve(ROOT, '..')
 const DIST = path.join(ROOT, 'dist')
 const PAGES = ['index.html', 'legal/avis-legal.html', 'legal/privacitat.html']
 const LEGAL_PATHS = new Set([
   path.join(DIST, 'legal/avis-legal.html'),
   path.join(DIST, 'legal/privacitat.html'),
 ])
+const PROGRES = path.join(HARNESS, 'PROGRES.md')
+const FASES = path.join(HARNESS, 'FASES.md')
 const VOID = new Set([
   'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
   'link', 'meta', 'param', 'source', 'track', 'wbr',
@@ -21,7 +24,7 @@ const errors = []
 const seen = new Set()
 const pageCache = new Map()
 
-const relative = (file) => path.relative(ROOT, file)
+const relative = (file) => path.relative(HARNESS, file)
 
 function addError(file, line, rule, detail) {
   const key = `${file}:${line}:${rule}:${detail}`
@@ -39,7 +42,10 @@ function lineAt(text, index) {
 }
 
 function fail(file, html, index, rule, detail) {
-  addError(file, lineAt(html, index), rule, detail)
+  const raw = html.slice(index, index + 160)
+  const tag = raw.match(/^<[^>]*>/)?.[0]
+  const snippet = tag ? ` [${tag.replace(/\s+/g, ' ').trim().slice(0, 120)}]` : ''
+  addError(file, lineAt(html, index), rule, `${detail}${snippet}`)
 }
 
 function maskNonMarkup(html) {
@@ -294,7 +300,7 @@ function checkHref(page, tag) {
 function checkPage(file) {
   const page = loadPage(file)
   if (!page) {
-    addError(relative(file), 1, 'pàgina', 'no existeix a dist/')
+    addError(relative(file), 1, 'pàgina', `no existeix a ${relative(DIST)}/`)
     return
   }
   const { html, tags } = page
@@ -556,9 +562,72 @@ function checkCss() {
   }
 }
 
+function checkProgress() {
+  const label = relative(PROGRES)
+  if (!existsSync(PROGRES)) {
+    addError(label, 1, 'progrés', 'falta PROGRES.md')
+    return
+  }
+
+  const lines = readFileSync(PROGRES, 'utf8').split('\n')
+  const states = new Set(['pendent', 'en curs', 'per validar', 'feta', 'bloquejada'])
+  const seenPhases = new Set()
+  const rows = []
+
+  lines.forEach((line, index) => {
+    const row = line.trim()
+    if (!row.startsWith('|')) return
+    if (/^\|\s*Fase\s*\|/i.test(row)) return
+    if (/^\|\s*:?-{3,}/.test(row)) return
+
+    const match = row.match(/^\|\s*(\d+)(?:\s*·[^|]*)?\|\s*([^|]*?)\s*\|/)
+    if (!match) {
+      addError(label, index + 1, 'progrés', 'fila de fase no parsejable')
+      return
+    }
+
+    const phase = Number(match[1])
+    const state = match[2].trim()
+    if (!states.has(state)) {
+      addError(label, index + 1, 'progrés', `estat no permès «${state || '(buit)'}»`)
+    }
+    if (seenPhases.has(phase)) {
+      addError(label, index + 1, 'progrés', `fase ${phase} duplicada`)
+    }
+    seenPhases.add(phase)
+    rows.push(phase)
+  })
+
+  const expected = []
+  if (existsSync(FASES)) {
+    const phases = readFileSync(FASES, 'utf8')
+    const phaseRe = /^## Fase (\d+)/gm
+    let match
+    while ((match = phaseRe.exec(phases))) expected.push(Number(match[1]))
+  }
+  if (expected.length === 0) {
+    addError(label, 1, 'progrés', 'no s\'han pogut llegir les fases de FASES.md')
+    return
+  }
+
+  for (const phase of expected) {
+    if (!seenPhases.has(phase)) {
+      addError(label, 1, 'progrés', `falta la fase ${phase}`)
+    }
+  }
+  for (const phase of rows) {
+    if (!expected.includes(phase)) {
+      addError(label, 1, 'progrés', `la fase ${phase} no existeix a FASES.md`)
+    }
+  }
+  if (rows.length === expected.length && rows.some((phase, index) => phase !== expected[index])) {
+    addError(label, 1, 'progrés', 'les fases no estan en l\'ordre de FASES.md')
+  }
+}
+
 function main() {
   if (!existsSync(DIST)) {
-    console.error('ERROR dist · execució · no existeix; executa npm run build')
+    console.error(`ERROR ${relative(DIST)} · execució · no existeix; executa npm run build`)
     process.exit(2)
   }
 
@@ -566,6 +635,7 @@ function main() {
     checkPage(path.join(DIST, page))
   }
   checkCss()
+  checkProgress()
 
   errors.sort((a, b) =>
     a.file.localeCompare(b.file) ||
@@ -574,7 +644,7 @@ function main() {
     a.detail.localeCompare(b.detail))
 
   if (errors.length === 0) {
-    console.log(`CHECK OK (${PAGES.length} pàgines)`)
+    console.log(`CHECK OK (${PAGES.length} pàgines, PROGRES.md vàlid)`)
     return
   }
 
