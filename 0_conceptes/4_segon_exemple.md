@@ -112,7 +112,7 @@ Amb **Build**:
 ```
 Crea FASES.md a l'arrel. Llegeix ENCARREC.md i SPEC.md, i mira l'scaffold que ja existeix. No toquis cap altre fitxer.
 
-Divideix la construcció de la landing en un màxim de 10 fases ordenades. Màxim 100 línies.
+Divideix la construcció de la landing en un màxim de 12 fases ordenades. Màxim 100 línies.
 
 Cada fase ha de tenir:
 - objectiu;
@@ -132,3 +132,21 @@ Comprovació:
 - L'última fase és de QA i no afegeix seccions.
 - No s'ha tocat cap altre fitxer.
 
+### AGENTS.md
+
+Amb **Build**:
+
+```
+Crea AGENTS.md. perquè l'agent constructor tingui les normes estables del projecte i no les hagi d'inventar
+a cada sessió. Basa'l en ENCARREC.md, SPEC.md, FASES.md i l'scaffold existent. Màxim 40 línies.
+
+Ha de deixar clar:
+- es treballa amb l'agent `constructor`, una fase per sessió;
+- després de cada fase, la persona fa la revisió visual de les captures;
+- l'agent no llegeix imatges ni fa commits: només indica la ruta de les captures i el manifest;
+- stack, comandes reals, fitxers permesos i prohibits;
+- accessibilitat, responsive i formulari només de demostració;
+- format de resposta: Fase, Fitxers, Comprovació, Pendent.
+
+No toquis cap altre fitxer ni escriguis codi.
+```
