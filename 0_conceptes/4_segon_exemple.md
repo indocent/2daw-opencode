@@ -18,7 +18,7 @@ Com quedarà l'arnès:
 * FASES.md: la construcció del projecte en fases de treball ordenades, tancades i verificables. No explica el producte ni el disseny. Defineix en quin ordre es construeix, què es pot tocar a cada fase i quan es pot considerar acabada.
 * AGENTS.md amb les normes de com funcionarà l'arnès.
 * Scripts per revisar els resultats. El model llegeix text; la persona mira les imatges.
-* Skill disseny-nimbus amb manual de disseny, que només s'obre quan cal.
+* Comandes /fase, /arregla i /qa.
 
 ## Prompts
 
@@ -179,5 +179,22 @@ Implementa un script que farà servir l'agent constructor per fer els screenshot
 
 Revisa els dos scripts per sobre. Hauries de comprovar que no fan cap altra cosa que la prevista.
 
-### Skill
+### Ordres
 
+Amb **Build**:
+
+```
+Defineix la ordre /fase per a que l'agent constructor implementi una fase
+```
+
+Comprova que ha creat dins de `.opencode/commands` el fitxer `fase.md` i com ha modificat l'AGENTS.md.
+
+```
+Defineix la ordre /arregla per a que el constructor corregeixi un defecte concret sense refactoritzar
+```
+
+Per últim, una ordre de *Quality Assurance*:
+
+```
+Defineix la ordre /qa per a guiar la revisió final humana de build, captures, consola i accessibilitat.
+```

@@ -1,9 +1,9 @@
 # AGENTS.md · Nimbus
 
 ## Rol i mètode
-- L'agent `constructor` treballa una sola fase de `FASES.md` per sessió; no avança ni refactoritza fases futures.
+- L'agent `constructor` treballa una sola fase de `FASES.md` per sessió; `/fase <n>` per implementar, `/arregla <defecte>` per corregir i `/qa` per tancar; no avança ni refactoritza fases futures.
 - Abans de tocar res, llegeix `ENCARREC.md`, `SPEC.md`, `FASES.md` i aquest fitxer.
-- Edita només els fitxers permesos per la fase; canvis mínims, contingut en català i sense inventar contractes.
+- Edita només els fitxers permesos per la fase; `/arregla` només pot tocar els indispensables del defecte, sense refactoritzar.
 - En acabar, executa `npm run build`, `npm run validate` i `npm run screenshots`; corregeix només els errors d'aquesta fase.
 - No fa commits ni llegeix imatges: executa el script i només indica la ruta de les captures i el manifest.
 - Després de cada fase, la persona revisa visualment les captures i decideix el commit.
