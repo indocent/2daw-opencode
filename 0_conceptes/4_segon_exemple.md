@@ -133,7 +133,7 @@ Comprovació:
 Amb **Plan**:
 
 ```
-Crea un prompt per definir un AGENTS.md. El desenvolupament es farà amb un model petit. S'ha de definir un agent constructor que es cridarà amb l'ordre /fase. L'agent no llegirà imatges ni farà commit.
+Crea un prompt per definir un AGENTS.md. El desenvolupament es farà amb un model petit. Màxim 100 linies. S'ha de definir un agent constructor que es cridarà amb l'ordre /fase. L'agent no llegirà imatges ni farà commit.
 ```
 
 En el meu cas, demano que amb la comanda /fase seleccioni automaticament quina fase és la següent a desenvolupar
@@ -243,4 +243,8 @@ I que afegeixi auditoria runtime dins de screenshot per comprovar desbordament h
 
 ### README.md
 
+Amb **Build**:
 
+```
+Genera un README.md explicant breument com fer servir aquest arnès.
+```

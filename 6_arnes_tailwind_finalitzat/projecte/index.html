@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Nimbus és l'espai de treball compartit per organitzar projectes, tasques i decisions d'equip sense soroll."
+    />
+    <title>Nimbus · La feina en equip, sense soroll.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen bg-surface text-ink">
+    <a class="skip-link" href="#contingut">Salta al contingut</a>
+
+    <header class="site-header border-b border-line bg-white" data-header>
+      <div class="layout flex items-center justify-between gap-4 py-4">
+        <a class="logo" href="./index.html">
+          <img src="/logo-nimbus.svg" alt="Nimbus" class="h-8 w-auto" />
+        </a>
+
+        <nav aria-label="Principal" class="hidden items-center gap-6 lg:flex">
+          <a class="link text-sm font-medium" href="#funcions">Funcions</a>
+          <a class="link text-sm font-medium" href="#preus">Preus</a>
+          <a class="link text-sm font-medium" href="#testimoni">Testimoni</a>
+          <a class="link text-sm font-medium" href="#contacte">Contacte</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a class="btn btn-primary hidden lg:inline-flex" href="#contacte">Demana una demo</a>
+          <button
+            id="menu-toggle"
+            type="button"
+            class="menu-toggle lg:hidden"
+            aria-expanded="false"
+            aria-controls="menu-mobil"
+            aria-label="Obre el menú"
+            data-menu-toggle
+          >
+            <svg class="menu-icon" data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="menu-icon" data-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="menu-mobil" class="menu-panel border-t border-line lg:hidden" data-menu-panel hidden>
+        <nav aria-label="Menú mòbil" class="layout py-4">
+          <ul class="space-y-1">
+            <li><a class="menu-link" href="#funcions" data-menu-link>Funcions</a></li>
+            <li><a class="menu-link" href="#preus" data-menu-link>Preus</a></li>
+            <li><a class="menu-link" href="#testimoni" data-menu-link>Testimoni</a></li>
+            <li><a class="menu-link" href="#contacte" data-menu-link>Contacte</a></li>
+            <li class="pt-2"><a class="btn btn-primary w-full" href="#contacte" data-menu-link>Demana una demo</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contingut" tabindex="-1">
+      <div class="layout">
+        <section id="inici" class="section" aria-labelledby="hero-titol">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="hero-eyebrow">Nimbus per a equips</p>
+              <h1 id="hero-titol" class="hero-title">La feina en equip, sense soroll.</h1>
+              <p class="hero-text">
+                Organitza projectes, comparteix tasques i pren decisions sense reunions infinites.
+                Nimbus reuneix tot el que el teu equip necessita en un sol lloc, clar i ordenat.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#contacte">Demana una demo</a>
+                <a class="btn btn-ghost" href="#funcions">Veure funcions</a>
+              </div>
+              <dl class="hero-stats">
+                <div class="hero-stat">
+                  <dt class="hero-stat-label">Equips actius</dt>
+                  <dd class="hero-stat-value">500+</dd>
+                </div>
+                <div class="hero-stat">
+                  <dt class="hero-stat-label">Tasques gestionades</dt>
+                  <dd class="hero-stat-value">12.000</dd>
+                </div>
+                <div class="hero-stat">
+                  <dt class="hero-stat-label">Disponibilitat</dt>
+                  <dd class="hero-stat-value">99,9 %</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero-media">
+              <img
+                class="hero-image"
+                src="https://placehold.co/720x560/e0e7ff/0f172a?text=Nimbus"
+                alt="Captura de la interfície de Nimbus amb el tauler de projectes"
+                width="720"
+                height="560"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </section>
+        <section id="funcions" class="section" aria-labelledby="funcions-titol">
+          <div class="section-head">
+            <p class="section-kicker">Funcions</p>
+            <h2 id="funcions-titol" class="section-title">Tot el que cal per avançar sense fricció</h2>
+            <p class="section-lead">
+              Tres peces senzilles que encaixen entre elles perquè el teu equip treballi amb menys
+              interrupcions i més claredat.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="4" width="7" height="4" rx="1.5" />
+                  <rect x="14" y="11" width="7" height="9" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="6" rx="1.5" />
+                </svg>
+              </span>
+              <h3 class="feature-title">Projectes compartits</h3>
+              <p class="feature-text">
+                Reuneix tasques, terminis i responsables en un tauler clar. Tothom sap què toca fer
+                i què ve després.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5h11M9 12h11M9 19h11" />
+                  <path d="M4 5l1.5 1.5L8 4" />
+                  <path d="M4 12l1.5 1.5L8 11" />
+                  <path d="M4 19l1.5 1.5L8 18" />
+                </svg>
+              </span>
+              <h3 class="feature-title">Tasques sense embussos</h3>
+              <p class="feature-text">
+                Assigna, comenta i mou les tasques amb un sol gest. Les prioritats es mantenen
+                visibles i el progrés no es perd.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 20v-6M10 20V8M16 20v-10M22 20H2" />
+                </svg>
+              </span>
+              <h3 class="feature-title">Decisions amb context</h3>
+              <p class="feature-text">
+                Consulta l'activitat de l'equip i detecta els bloquejos abans que es facin grans.
+                Informació útil, sense soroll.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="preus" class="section" aria-labelledby="preus-titol">
+          <div class="section-head">
+            <p class="section-kicker">Preus</p>
+            <h2 id="preus-titol" class="section-title">Preus simples, sense sorpreses</h2>
+            <p class="section-lead">
+              Tria el pla que millor encaixa amb el teu equip. Pots canviar de pla quan vulguis,
+              sense permanència ni costos ocults.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card">
+              <h3 class="price-name">Bàsic</h3>
+              <p class="price-amount">
+                <span class="price-value">0 €</span>
+                <span class="price-period">per sempre</span>
+              </p>
+              <ul class="price-features">
+                <li>Fins a 3 projectes</li>
+                <li>Tauler compartit bàsic</li>
+                <li>Historial de 30 dies</li>
+                <li>Suport per correu</li>
+              </ul>
+              <a class="btn btn-ghost w-full" href="#contacte">Comença gratis</a>
+            </article>
+
+            <article class="price-card price-card-featured">
+              <p class="price-badge">Recomanat</p>
+              <h3 class="price-name">Equip</h3>
+              <p class="price-amount">
+                <span class="price-value">12 €</span>
+                <span class="price-period">per usuari/mes</span>
+              </p>
+              <ul class="price-features">
+                <li>Projectes il·limitats</li>
+                <li>Tasques i subtasques</li>
+                <li>Informes d'activitat</li>
+                <li>Historial complet</li>
+                <li>Suport prioritari</li>
+              </ul>
+              <a class="btn btn-primary w-full" href="#contacte">Demana una demo</a>
+            </article>
+
+            <article class="price-card">
+              <h3 class="price-name">Empresa</h3>
+              <p class="price-amount">
+                <span class="price-value">29 €</span>
+                <span class="price-period">per usuari/mes</span>
+              </p>
+              <ul class="price-features">
+                <li>Tot el pla Equip</li>
+                <li>Rols i permisos avançats</li>
+                <li>Accés amb SSO</li>
+                <li>Informes personalitzats</li>
+                <li>Suport dedicat</li>
+              </ul>
+              <a class="btn btn-ghost w-full" href="#contacte">Parlem</a>
+            </article>
+          </div>
+        </section>
+        <section id="testimoni" class="section" aria-label="Testimoni">
+          <figure class="testimonial">
+            <svg class="testimonial-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.2 6C4.9 7.4 3.5 9.8 3.5 12.6c0 3.1 1.8 5.2 4.4 5.2 2.2 0 3.9-1.6 3.9-3.7 0-2-1.4-3.5-3.3-3.5-.3 0-.7.1-1 .2.4-1.3 1.5-2.5 2.9-3.3L7.2 6Zm9.3 0c-2.3 1.4-3.7 3.8-3.7 6.6 0 3.1 1.8 5.2 4.4 5.2 2.2 0 3.9-1.6 3.9-3.7 0-2-1.4-3.5-3.3-3.5-.3 0-.7.1-1 .2.4-1.3 1.5-2.5 2.9-3.3L16.5 6Z" />
+            </svg>
+            <blockquote class="testimonial-quote">
+              <p>
+                «Nimbus ens ha tret les reunions de seguiment del calendari. Ara sabem què passa
+                sense haver-ho de preguntar i l'equip pot dedicar el temps a la feina de veritat.»
+              </p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="testimonial-avatar" aria-hidden="true">MS</span>
+              <span>
+                <span class="testimonial-name">Marta Solé</span>
+                <span class="testimonial-role">Cap de projectes, Estudi Bruma</span>
+              </span>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="contacte" class="section" aria-labelledby="contacte-titol">
+          <div class="contact-grid">
+            <div class="section-head contact-copy">
+              <p class="section-kicker">Contacte</p>
+              <h2 id="contacte-titol" class="section-title">Parlem del teu proper projecte</h2>
+              <p class="section-lead">
+                Explica'ns com treballa el teu equip i et mostrarem com Nimbus el pot ajudar a
+                avançar amb menys soroll. Et respondrem amb una proposta adaptada.
+              </p>
+              <p class="contact-direct">
+                Prefereixes el correu?
+                <a class="link underline" href="mailto:hola@nimbus.example">hola@nimbus.example</a>
+              </p>
+            </div>
+
+            <form id="form-demo" class="contact-form" data-estat="idle" aria-labelledby="contacte-titol" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="form-label" for="camp-nom">Nom</label>
+                  <input
+                    class="form-input"
+                    id="camp-nom"
+                    name="nom"
+                    type="text"
+                    autocomplete="name"
+                    data-camp="nom"
+                    aria-required="true"
+                    aria-describedby="error-nom"
+                  />
+                  <div data-errors>
+                    <p class="form-error" id="error-nom" data-error-for="nom" hidden></p>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="camp-correu">Correu electrònic</label>
+                  <input
+                    class="form-input"
+                    id="camp-correu"
+                    name="correu"
+                    type="email"
+                    autocomplete="email"
+                    data-camp="correu"
+                    aria-required="true"
+                    aria-describedby="error-correu"
+                  />
+                  <div data-errors>
+                    <p class="form-error" id="error-correu" data-error-for="correu" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field form-field-spaced">
+                <label class="form-label" for="camp-missatge">Missatge</label>
+                <textarea
+                  class="form-input form-textarea"
+                  id="camp-missatge"
+                  name="missatge"
+                  rows="5"
+                  data-camp="missatge"
+                  aria-required="true"
+                  aria-describedby="error-missatge"
+                ></textarea>
+                <div data-errors>
+                  <p class="form-error" id="error-missatge" data-error-for="missatge" hidden></p>
+                </div>
+              </div>
+
+              <button class="btn btn-primary w-full" type="submit">Envia la sol·licitud</button>
+
+              <p class="form-privacy">
+                Les dades que ens comparteixis només s'utilitzen per respondre la sol·licitud.
+                Consulta la
+                <a class="link underline" href="legal/privacitat.html">política de privacitat</a>.
+              </p>
+
+              <p id="form-estat" class="form-status" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-line bg-white">
+      <div class="layout grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <a class="logo" href="./index.html">
+            <img src="/logo-nimbus.svg" alt="Nimbus" class="h-8 w-auto" />
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-muted">La feina en equip, sense soroll.</p>
+        </div>
+
+        <nav aria-label="Legal">
+          <p class="text-sm font-semibold">Legal</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a class="link" href="legal/avis-legal.html">Avís legal</a></li>
+            <li><a class="link" href="legal/privacitat.html">Política de privacitat</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Contacte">
+          <p class="text-sm font-semibold">Contacte</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a class="link" href="mailto:hola@nimbus.example">hola@nimbus.example</a></li>
+            <li><a class="link" href="#contacte">Formulari de contacte</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="border-t border-line">
+        <div class="layout py-6">
+          <p class="text-center text-sm text-muted">© 2026 Nimbus. Tots els drets reservats.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

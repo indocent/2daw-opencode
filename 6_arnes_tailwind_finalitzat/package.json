@@ -1,0 +1,17 @@
+{
+  "name": "nimbus-harness",
+  "private": true,
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm --prefix projecte run dev",
+    "stop": "npm --prefix projecte run stop",
+    "build": "npm --prefix projecte run build",
+    "preview": "npm --prefix projecte run preview",
+    "check": "npm --prefix projecte run check",
+    "screenshot": "npm --prefix projecte run screenshot",
+    "verify": "npm --prefix projecte run verify"
+  }
+}
