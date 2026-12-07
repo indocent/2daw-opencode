@@ -14,8 +14,10 @@ Per això:
 
 Com quedarà l'arnès:
 
+* SPEC.md: especificacions del projecte. És la versió curta, completa i verificable de les espeficacions. Serveix perquè el model sàpiga exactament què ha de construir, sense rellegir cada cop l'ENCARREC.md sencer.
+
 * AGENTS.md amb les normes de com funcionarà l'arnès.
-* SPEC.md amb les especificacions de que s'ha de construir.
+* SPEC.md amb les 
 * FASES.md amb l'ordre en que s'han de fer les diferents peces del projecte.
 * Skill disseny-nimbus amb manual de disseny, que només s'obre quan cal.
 * Scripts per revisar els resultats. El model llegeix text; la persona mira les imatges.
@@ -44,23 +46,27 @@ Comprovació: El resum ha d'esmentar Vite, Tailwind 4 i 3 pàgines.
 Amb **Build**:
 
 ```
-Crea `SPEC.md` a l'arrel. Llegeix ENCARREC.md i mockup.svg abans de començar. No toquis cap altre fitxer.
+Crea SPEC.md a l'arrel. Llegeix ENCARREC.md i mockup.svg abans de començar. No toquis cap altre fitxer.
 
 Màxim 90 línies. Destil·la l'encàrrec; no el copiïs sencer. Inclou:
-- pàgines: index.html, avis-legal.html i privacitat.html;
-- seccions de index amb ids i hooks
-- paleta: nimbus 50/100/500/600/700, accent #3b82f6, slate i font de sistema;
-- textos en català o lorem ipsum, noms ficticis, sense dades reals ni promeses;
-- criteris: mobile-first 320-1440, teclat, focus, contrast, labels i errors
-  clars, cap URL externa, cap error de consola i build de 3 pàgines.
+- les pàgines que s'han de generar
+- les seccions de cada pàgina i l'ordre
+- els ids i atributs data-* que faran servir els scripts
+- els textos i noms ficticis que es poden fer servir
+- la paleta i la tipografia
+- el comportament del menú i del formulari
+- els criteris d'acceptació: amplades, accessibilitat, enllaços, consola, build.
 
 No escriguis HTML ni CSS. Retorna un resum de 5 línies.
-
-Crea SPEC.mdla versió curta, ordenada i comprovable de l'encàrrec
-SPEC.md és el plànol de la pàgina: . Serveix perquè el model sàpiga exactament què ha de construir, sense rellegir cada cop l'ENCARREC.md sencer.
 ```
 
+Comprovació: llegeix SPEC.md, té menys de 90 línies, inclou les tres pàgines, ids amb noms correctes, accessibilitat, sense URLS externes, cap bloc de HTML o CSS.
 
+Dubtes?
+
+    /btw que vol dir "els ids i atributs data-* que faran servir els scripts"?
+
+Recorda, git add & git commit
 
 ### Crear l'scaffold
 
@@ -69,15 +75,15 @@ SPEC.md és el plànol de la pàgina: . Serveix perquè el model sàpiga exactam
 Amb **Build**:
 
 ```
-Crea un scaffold Vite 8.4.1 + Tailwind 4.3.5 multi-pàgina (index.html, avis-legal.html, privacitat.html), amb src/style.css, src/main.js, base './' i la paleta del logotip. Executa npm install i npm run build.
-No facis cap secció ni toquis l'arnès.
+Llegeix SPEC.md i crea un scaffold Vite 8.4.1 + Tailwind 4.3.5 multi-pàgina amb src/style.css, src/main.js, base './' i la paleta. Executa npm install i npm run build.
+No facis cap secció ni cap fitxer existent.
 ```
 
 Comprovació: 
 * npm run build acaba sense errors.
-* Existeixen package.json, vite.config.js, src/style.css, src/main.js, index.html, avis-legal.html i privacitat.html.
+* Existeixen package.json, vite.config.js, src/style.css, src/main.js i els tres html de SPEC.md.
 * No hi ha encara hero, funcions, preus ni formulari.
-* No s'han tocat ENCARREC.md, mockup.svg, opencode.json ni public/.
+* No s'han tocat ENCARREC.md, SPECS.md, mockup.svg, opencode.json ni public/.
 * La paleta inclou els color principal del logotip.
 
 Amb **Build**, per simplificar-nos la vida quan treballem des de dins d'opencode:
