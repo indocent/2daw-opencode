@@ -16,14 +16,9 @@ Com quedarà l'arnès:
 
 * SPEC.md: especificacions del projecte. És la versió curta, completa i verificable de les espeficacions. Serveix perquè el model sàpiga exactament què ha de construir, sense rellegir cada cop l'ENCARREC.md sencer.
 * FASES.md: la construcció del projecte en fases de treball ordenades, tancades i verificables. No explica el producte ni el disseny. Defineix en quin ordre es construeix, què es pot tocar a cada fase i quan es pot considerar acabada.
-
-
-
 * AGENTS.md amb les normes de com funcionarà l'arnès.
-* SPEC.md amb les 
-* FASES.md amb l'ordre en que s'han de fer les diferents peces del projecte.
-* Skill disseny-nimbus amb manual de disseny, que només s'obre quan cal.
 * Scripts per revisar els resultats. El model llegeix text; la persona mira les imatges.
+* Skill disseny-nimbus amb manual de disseny, que només s'obre quan cal.
 
 ## Prompts
 
@@ -58,7 +53,7 @@ Màxim 90 línies. Destil·la l'encàrrec; no el copiïs sencer. Inclou:
 - els textos i noms ficticis que es poden fer servir
 - la paleta i la tipografia
 - el comportament del menú i del formulari
-- els criteris d'acceptació: amplades, accessibilitat, enllaços, consola, build.
+- els criteris d'acceptació
 
 No escriguis HTML ni CSS. Retorna un resum de 5 línies.
 ```
@@ -150,3 +145,27 @@ Ha de deixar clar:
 
 No toquis cap altre fitxer ni escriguis codi.
 ```
+
+Comprovació. Revisa amb deteniment el document `AGENT.md`.
+
+### agents/constructor.md
+
+Amb **Build**:
+
+```
+Llegeix AGENTS.md, SPEC.md i FASES.md. Defineix l'agent constructor. Ha de treballar en una fase per sessió i, abans de tocar res, ha de llegir AGENTS.md, SPEC.md i la fase indicada de FASES.md. Afegeix permisos restrictius.
+```
+
+Comprovació:
+* El fitxer .opencode/agents/constructor.md existeix.
+* Els permisos són coherents.
+* El cos no conté codi HTML/CSS.
+
+### Scripts
+
+Amb **Build**:
+
+```
+Implementa un script determinista que farà servir l'agent constructor per fer la validació textual al final de cada fase.
+```
+
