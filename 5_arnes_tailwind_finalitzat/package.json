@@ -7,6 +7,8 @@
     "dev": "node scripts/dev.mjs",
     "stop": "node scripts/stop.mjs",
     "build": "vite build",
+    "check": "node scripts/check.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {

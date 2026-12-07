@@ -147,59 +147,42 @@ L'agent constructor farà servir un script anomenat check per fer una comprovaci
 
 Un altre script que vull definir:
 
-
-
-### AGENTS.md
-
-Amb **Build**:
-
 ```
-Crea AGENTS.md. perquè l'agent constructor tingui les normes estables del projecte i no les hagi d'inventar
-a cada sessió. Basa'l en ENCARREC.md, SPEC.md, FASES.md i l'scaffold existent. Màxim 40 línies.
-
-Ha de deixar clar:
-- es treballa amb l'agent `constructor`, una fase per sessió;
-- després de cada fase, la persona fa la revisió visual de les captures;
-- l'agent no llegeix imatges ni fa commits: només indica la ruta de les captures i el manifest;
-- stack, comandes reals, fitxers permesos i prohibits;
-- accessibilitat, responsive i formulari només de demostració;
-- format de resposta: Fase, Fitxers, Comprovació, Pendent.
-
-No toquis cap altre fitxer ni escriguis codi.
+L'agent constructor farà servir un script anomant screenshot per fer els screenshots desprès de cada fase que tindran validació humana.
 ```
+
+Quan estic satisfet amb el prompt proposat, canvio a **Build** i li dic que apliqui el prompt.
 
 Comprovació. Revisa amb deteniment el document `AGENT.md`.
-
-### agents/constructor.md
-
-Amb **Build**:
-
-```
-Llegeix AGENTS.md, SPEC.md i FASES.md. Defineix l'agent constructor. Ha de treballar en una fase per sessió i, abans de tocar res, ha de llegir AGENTS.md, SPEC.md i la fase indicada de FASES.md. Afegeix permisos restrictius.
-```
-
-Comprovació:
-* El fitxer .opencode/agents/constructor.md existeix.
-* Els permisos són coherents.
-* El cos no conté codi HTML/CSS.
-
-Important ara fer commit dels canvis.
 
 ### Scripts
 
 Amb **Build**:
 
 ```
-Implementa un script determinista que farà servir l'agent constructor per fer una comprovació al final de cada fase. Ha de comprovar aspectes genèrics, com que no hi ha enllaços trencats, les imatges tenen alt, labels als formularis, etc, no el contingut propi de la fase.
+Implementa l'script check que farà servir l'agent constructor.
 ```
 
-Fixa't en tot el que s'ha modificat amb aquesta comanda.
+Revisa que no s'ha modificat res mes.
 
 ```
-Implementa un script que farà servir l'agent constructor per fer els screenshots desprès de cada fase per a que siguin validades per una persona. Ha de ser el mes lleuger possible i pensat per ser executat per un model lleuger.
+Implementa l'script screenshot que farà servir l'agent constructor. Ha de ser el mes lleuger possible i pensat per ser executat amb un model petit.
 ```
 
-Revisa els dos scripts per sobre. Hauries de comprovar que no fan cap altra cosa que la prevista.
+Revisa que no faci servir playwright ni cap MCP.
+
+### agents/constructor.md
+
+Amb **Build**:
+
+```
+Llegeix AGENTS.md, SPEC.md i FASES.md. Defineix tan sols l'agent constructor. Ha de treballar en una fase per sessió i, abans de tocar res, ha de llegir AGENTS.md, SPEC.md i la fase indicada de FASES.md. Afegeix permisos restrictius.
+```
+
+Comprovació:
+* El fitxer .opencode/agents/constructor.md existeix.
+* Els permisos són coherents.
+* El cos no conté codi HTML/CSS.
 
 ### Ordres
 
