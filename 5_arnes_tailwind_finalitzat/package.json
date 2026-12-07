@@ -7,10 +7,13 @@
     "dev": "vite",
     "stop": "pkill -f \"$(pwd)/[n]ode_modules/.bin/vite\" || true",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate": "node scripts/validate.mjs --lang ca",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
+    "linkedom": "0.18.15",
     "tailwindcss": "4.3.5",
     "vite": "8.4.1"
   }

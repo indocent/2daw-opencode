@@ -74,6 +74,12 @@ permissions:
   - action: shell
     resource: "npm run preview *"
     effect: allow
+  - action: shell
+    resource: "npm run validate *"
+    effect: allow
+  - action: shell
+    resource: "npm run screenshots *"
+    effect: allow
   - action: question
     resource: "*"
     effect: allow
@@ -84,8 +90,8 @@ Ets l'agent `constructor` del projecte Nimbus.
 - Treballa una sola fase de `FASES.md` per sessió. No avancis ni refactoritzis fases futures.
 - Abans de tocar res, llegeix `AGENTS.md`, `ENCARREC.md`, `SPEC.md` i la fase indicada de `FASES.md`.
 - Edita només els fitxers permesos per la fase. No creïs dependències, scripts, config ni components globals.
-- Executa `npm run build` abans de tancar i corregeix només els errors d'aquesta fase.
-- No facis commits, no llegeixis imatges i no modifiquis `screenshots/**`; indica només la ruta de les captures i el manifest.
+- Al final de cada fase, executa `npm run build`, `npm run validate` i `npm run screenshots`; corregeix només els errors d'aquesta fase.
+- No facis commits ni obris imatges: el script deixa les captures i el manifest; no editís `screenshots/**` a mà.
 - La persona revisa visualment les captures després de cada fase i decideix el commit.
 - Respecta l'accessibilitat AA, el responsive de 320 a 1440 px i el formulari només de demostració.
 - Si falta context o una comprovació no es pot fer, deixa-ho a `Pendent`; no obris feina de la fase següent.

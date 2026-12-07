@@ -161,11 +161,23 @@ Comprovació:
 * Els permisos són coherents.
 * El cos no conté codi HTML/CSS.
 
+Important ara fer commit dels canvis.
+
 ### Scripts
 
 Amb **Build**:
 
 ```
-Implementa un script determinista que farà servir l'agent constructor per fer la validació textual al final de cada fase.
+Implementa un script determinista que farà servir l'agent constructor per fer una comprovació al final de cada fase. Ha de comprovar aspectes genèrics, com que no hi ha enllaços trencats, les imatges tenen alt, labels als formularis, etc, no el contingut propi de la fase.
 ```
+
+Fixa't en tot el que s'ha modificat amb aquesta comanda.
+
+```
+Implementa un script que farà servir l'agent constructor per fer els screenshots desprès de cada fase per a que siguin validades per una persona. Ha de ser el mes lleuger possible i pensat per ser executat per un model lleuger.
+```
+
+Revisa els dos scripts per sobre. Hauries de comprovar que no fan cap altra cosa que la prevista.
+
+### Skill
 

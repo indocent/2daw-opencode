@@ -1,12 +1,12 @@
 # FASES · Construcció de la landing de Nimbus
 
-Onze fases d'una sessió cadascuna, de la base comuna al contingut, les pàgines legals, el tancament i l'auditoria. No s'inicia una fase fins que l'anterior compleix la seva acceptació; els detalls de contingut, estil i accessibilitat són a `SPEC.md`.
+Onze fases d'una sessió cadascuna, de la base comuna al contingut, les pàgines legals, el tancament i l'auditoria. No s'inicia una fase fins que l'anterior compleix la seva acceptació; els detalls de contingut, estil i accessibilitat són a `SPEC.md`. Cada fase es tanca amb `npm run build`, `npm run validate` i `npm run screenshots`; la revisió visual és humana.
 
 ## Fase 1 · Base, capçalera i menú
 - **Objectiu:** deixar una base funcional amb estructura comuna, capçalera sticky, navegació d'escriptori i menú mòbil operatiu.
 - **Fitxers permesos:** `index.html`, `src/style.css`, `src/main.js`.
-- **Tasques:** 1) definir contenidor i ritme vertical comuns; 2) afegir enllaç de salt i capçalera amb logotip, navegació i CTA; 3) muntar botó i panell mòbil amb ARIA; 4) implementar obertura, tancament, Escape, retorn de focus i reset en escriptori; 5) revisar ordre de focus i amplada a 320 i 1440 px.
-- **Acceptació:** `npm run build` passa i, a 320 px, el menú s'obre i es tanca amb teclat sense desbordament.
+- **Tasques:** 1) definir contenidor i ritme vertical comuns; 2) afegir enllaç de salt i capçalera amb logotip, navegació i CTA; 3) muntar botó i panell mòbil amb ARIA; 4) implementar obertura, tancament, Escape, retorn de focus i reset en escriptori; 5) revisar ordre de focus i amplada a 320 i 1440 px; 6) crear els destins buits de les àncores de navegació.
+- **Acceptació:** `npm run build` i `npm run validate` passen i, a 320 px, el menú s'obre i es tanca amb teclat sense desbordament.
 
 ## Fase 2 · Hero
 - **Objectiu:** completar la primera pantalla amb el missatge, els CTAs, les xifres i la imatge del producte.
@@ -65,5 +65,5 @@ Onze fases d'una sessió cadascuna, de la base comuna al contingut, les pàgines
 ## Fase 11 · Validació final
 - **Objectiu:** auditar el conjunt acabat sense afegir funcionalitats ni contingut nou.
 - **Fitxers permesos:** cap fitxer font; només lectura, execució i artefactes de validació.
-- **Tasques:** 1) executar build i preview; 2) comprovar les cinc amplades i l'absència d'overflow; 3) provar menú i formulari amb teclat; 4) revisar accessibilitat, contrast i focus; 5) verificar enllaços, 404 i consola; 6) generar captures de les cinc amplades per a revisió visual.
+- **Tasques:** 1) executar `npm run build` i `npm run validate` i obrir preview; 2) comprovar les cinc amplades i l'absència d'overflow; 3) provar menú i formulari amb teclat; 4) revisar accessibilitat, contrast i focus; 5) verificar enllaços, 404 i consola; 6) executar `npm run screenshots -- --widths 320,375,768,1024,1440`.
 - **Acceptació:** la checklist completa (build, amplades, teclat, accessibilitat, enllaços i consola) passa sense cap fallada; qualsevol fallada es corregeix a la fase d'origen.
