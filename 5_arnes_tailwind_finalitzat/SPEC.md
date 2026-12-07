@@ -1,63 +1,64 @@
 # SPEC · Landing de Nimbus
 
-## Pàgines
-- `index.html`: pàgina de presentació principal.
-- `avis-legal.html`: avís legal, enllaçat des del peu.
-- `privacitat.html`: política de privacitat, enllaçada des del peu i des de la nota del formulari.
-- Totes en català, amb favicon i logotip existents; build multipàgina amb `base: './'`.
+## 1. Abast
+- Projecte nou amb npm + Vite + Tailwind CSS 4; build multipàgina reproduïble.
+- Tot en català, amb textos de farciment; sense CDN ni serveis externs en runtime (només imatges `placehold.co`).
+- Mobile-first, sense desbordament horitzontal entre 320 i 1440 px.
+- Formulari només de demostració: no envia ni desa dades.
 
-## Ordre de seccions
-- **index.html:** capçalera → hero → funcions → preus → testimoni → contacte → peu.
-- Capçalera: logotip, enllaços a Funcions, Preus, Testimoni i Contacte, CTA «Demana una demo»; fixa en desplaçar-se.
-- Hero: etiqueta curta, títol, text de suport, botons «Demana una demo» i «Veure funcions», tres xifres i imatge del producte.
-- Funcions: títol, introducció i tres targetes amb icona, títol i descripció.
-- Preus: títol, tres plans (nom, preu, característiques, botó); el central marcat com a recomanat.
-- Testimoni: cita, nom, càrrec i empresa.
-- Contacte: títol, formulari (nom, correu, missatge), nota d'enllaç a privacitat i confirmació.
-- Peu: logotip, eslògan, enllaços legals i de contacte, copyright 2026.
-- **Pàgines legals:** capçalera simplificada → contingut legal → peu.
-- Avís legal: titular, condicions d'ús, propietat intel·lectual, responsabilitat i legislació.
-- Privacitat: responsable, dades, finalitat, base legal, conservació, drets i cookies.
+## 2. Pàgines a generar
+1. `index.html` — landing principal.
+2. `legal/avis-legal.html` — avís legal.
+3. `legal/privacitat.html` — política de privacitat.
+- Les tres comparteixen capçalera, peu, favicon i paleta; les legals inclouen tornada a l'inici.
 
-## Ganxos per als scripts
-- Ids: `#capcalera`, `#navegacio-principal`, `#menu-toggle`, `#menu-mobil`, `#contingut`, `#hero`, `#funcions`, `#preus`, `#testimoni`, `#contacte`, `#peu`, `#contingut-legal`.
-- Menú: `data-menu-toggle` al botó, `data-menu-panel` al panell, `data-menu-link` als enllaços; `aria-controls="menu-mobil"` i `aria-expanded` sincronitzat.
-- Formulari: `#formulari-contacte` amb `data-formulari-contacte`; camps `#nom`, `#correu`, `#missatge` amb `data-camp="nom|correu|missatge"`; errors `#error-nom`, `#error-correu`, `#error-missatge` amb `data-error`; estat `#estat-formulari` amb `data-estat`.
-- Els scripts no han de dependre de cap altre selector ni de classes de presentació.
+## 3. Seccions i ordre
+### Landing (`index.html`)
+1. Salt al contingut i capçalera sticky: logotip, navegació (Funcions, Preus, Testimoni, Contacte) i CTA «Demana una demo».
+2. Hero: etiqueta curta, títol, text de suport, botons «Demana una demo» i «Veure funcions», tres xifres destacades i imatge del producte.
+3. Funcions: títol, introducció breu i tres targetes amb icona, títol i descripció.
+4. Preus: títol, introducció i tres plans (nom, preu, característiques, CTA); el central destacat com a recomanat.
+5. Testimoni: cita curta, nom, càrrec i empresa.
+6. Contacte: títol, text, formulari (nom, correu, missatge), nota de privacitat enllaçada i zona d'estat.
+7. Peu: logotip, eslògan, enllaços legals i de contacte, i copyright 2026.
 
-## Textos i noms ficticis permesos
-- Paràgrafs i descripcions: *lorem ipsum* o text de farciment equivalent en català.
-- Hero: etiqueta «Fet per a equips petits»; xifres «12.000 projectes», «98% d'equips satisfets», «3 h estalviades».
-- Funcions: «Projectes», «Tasques» i «Vista d'equip».
-- Preus: «Bàsic» 0 €, «Equip» 12 €/usuari/mes (recomanat), «Empresa» 24 €/usuari/mes.
-- Testimoni: «Marta Puig», «Responsable de projectes», «Vela Studio».
-- Contacte: placeholders «El teu nom», «nom@exemple.cat», «Explica'ns què necessites».
-- Legal: «Nimbus Demo, S.L.», NIF «B-00000000», «Carrer de la Llum, 12, 08001 Barcelona», «hola@nimbus.example», data «Desembre de 2026».
+### Pàgines legals
+- `avis-legal.html`: títol, titular, objecte, propietat intel·lectual, responsabilitat i legislació aplicable.
+- `privacitat.html`: títol, responsable, dades tractades, finalitat i base legal, drets, conservació, cookies i contacte.
+- Ordre comú: capçalera simple, contingut, enllaç de tornada i peu.
 
-## Paleta i tipografia
-- Indigo del logotip: `nimbus-500 #6366f1`, amb escala `50 #eef2ff`, `100 #e0e7ff`, `200 #c7d2fe`, `300 #a5b4fc`, `400 #818cf8`, `600 #4f46e5`, `700 #4338ca`, `800 #3730a3`, `900 #312e81`, `950 #1e1b4b`.
-- Neutres slate: fons `#f8fafc`, targetes blanques, text `#0f172a`, secundari `#475569`, vores `#e2e8f0`.
-- Estats: èxit en verd, error en vermell, sempre amb text a més de color.
-- Tipografia de sistema: `system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`; jerarquia clara i espaiat generós.
-- Targetes blanques, cantonades arrodonides, ombres molt subtils i transicions curtes.
+## 4. Ids i data-* per als scripts
+- Scripts: `menu.js` (menú i estat de la capçalera) i `form.js` (validació i confirmació).
+- Àncores: `#inici`, `#funcions`, `#preus`, `#testimoni`, `#contacte`.
+- Menú: `#menu-toggle` (botó), `#menu-mobil` (panell), `data-menu-toggle`, `data-menu-panel`, `data-menu-link`; estat a `aria-expanded` i `aria-controls`.
+- Capçalera: `data-header` i atribut d'estat `data-scrolled` en desplaçar-se.
+- Formulari: `#form-demo`, `#camp-nom`, `#camp-correu`, `#camp-missatge`, `#form-estat`; `data-camp`, `data-errors`, `data-error-for` i `data-estat` (`idle`, `error`, `exit`).
 
-## Menú
-- Escriptori (`lg`): navegació visible; botó i panell mòbil ocults.
-- Mòbil: el botó obre i tanca el panell, actualitza `aria-expanded` i l'etiqueta accessible («Obre el menú»/«Tanca el menú»).
-- Tanca en triar un enllaç, en prémer Escape (retornant el focus al botó) i en passar a escriptori.
-- Sense bloqueig de scroll; el panell no ha de quedar obert ni inaccessible amb teclat.
+## 5. Textos i noms ficticis
+- Marca: Nimbus; eslògan «La feina en equip, sense soroll.».
+- Titular legal: Nimbus Software, S.L., NIF B-12345678, Barcelona.
+- Plans: «Bàsic» 0 €, «Equip» 12 €/usuari/mes (recomanat), «Empresa» 29 €/usuari/mes.
+- Xifres: 500+ equips, 12.000 tasques, 99,9 % disponibilitat.
+- Testimoni: «Marta Solé», cap de projectes, «Estudi Bruma».
+- Contacte: `hola@nimbus.example`, telèfon i adreça ficticis.
+- Cos de text: *lorem ipsum* o farciment similar, to proper i directe.
 
-## Formulari
-- No envia ni desa res: intercepta l'enviament i no fa cap petició de xarxa.
-- Valida nom (mínim 2 caràcters), correu (format vàlid) i missatge (mínim 10), sense espais sobrants.
-- Errors en català, en línia, amb `aria-invalid` i `aria-describedby`; focus al primer camp incorrecte.
-- Confirmació visible amb `role="status"` i `aria-live="polite"`; no revela ni envia dades.
-- En corregir un camp s'amaga el seu error; un nou enviament amaga la confirmació anterior.
+## 6. Paleta i tipografia
+- Primari indigo `#6366f1`; suaus indigo `#e0e7ff` i blau `#93c5fd`.
+- Text `#0f172a` i `#1e293b`; secundari `#64748b`; fons `#f8fafc` i `#ffffff`; vores `#e2e8f0`.
+- Focus visible amb anell indigo; contrast mínim AA.
+- Tipografia de sistema (system-ui, -apple-system, Segoe UI, sans-serif), jerarquia clara i espaiat generós.
 
-## Criteris d'acceptació
-- Amplades 320, 375, 768, 1024 i 1440 px sense desbordament horitzontal; funcions i preus passen d'1 a 3 columnes a `lg`.
-- Navegació completa amb teclat, ordre lògic, focus visible, enllaç de salt i objectius tàctils de 44 px com a mínim.
-- Contrast AA (4,5:1), `lang="ca"`, jerarquia de títols correcta, etiquetes de formulari, alt significatiu i respecte a `prefers-reduced-motion`.
-- Enllaços interns correctes: àncores de la landing, legals des del peu i la nota del formulari, i retorn a la landing des de les legals; cap 404.
-- Consola neta: sense errors ni avisos, ni recursos 404; sense CDN ni serveis externs (només placeholders de `placehold.co` si calen).
-- `npm run build` genera les tres pàgines amb assets relatius i funciona amb `npm run preview`.
+## 7. Comportament
+- Menú mòbil (per sota de `lg`): obre i tanca amb el botó, actualitza `aria-expanded`, tanca amb Esc, amb clic en un enllaç o fora; retorna el focus al botó; es tanca en passar a escriptori.
+- Capçalera sticky amb ombra discreta en desplaçar-se; les àncores compensen l'alçada del header.
+- Formulari: validació en enviar i en sortir del camp; nom ≥ 2 caràcters, correu vàlid, missatge ≥ 10; errors inline amb `aria-invalid` i `aria-describedby`; focus al primer error; confirmació visible amb `role="status"`; cap petició de xarxa ni emmagatzematge.
+- Transicions curtes (150–250 ms) i respecte a `prefers-reduced-motion`.
+
+## 8. Criteris d'acceptació
+- `npm run build` genera les tres pàgines a `dist/` sense errors; `npm run dev` funciona.
+- Sense desbordament horitzontal entre 320 i 1440 px; layout correcte a mòbil, tauleta i escriptori.
+- Navegació completa amb teclat, focus visible i ordre lògic; menú mòbil operable i anunciat correctament.
+- El formulari mostra errors i confirmació sense fer cap petició ni desar res.
+- Cap enllaç trencat ni error a la consola; imatges amb text alternatiu; un sol `h1` per pàgina.
+- Legals accessibles des del peu i des de la nota del formulari; copyright 2026; favicon coherent.

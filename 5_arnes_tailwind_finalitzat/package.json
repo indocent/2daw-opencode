@@ -1,19 +1,16 @@
 {
   "name": "nimbus-landing",
-  "version": "0.1.0",
   "private": true,
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "stop": "pkill -f \"$(pwd)/[n]ode_modules/.bin/vite\" || true",
+    "dev": "node scripts/dev.mjs",
+    "stop": "node scripts/stop.mjs",
     "build": "vite build",
-    "preview": "vite preview",
-    "validate": "node scripts/validate.mjs --lang ca",
-    "screenshots": "node scripts/screenshots.mjs"
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
-    "linkedom": "0.18.15",
     "tailwindcss": "4.3.5",
     "vite": "8.4.1"
   }

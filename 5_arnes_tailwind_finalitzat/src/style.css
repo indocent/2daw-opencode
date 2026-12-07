@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
-@theme static {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Paleta derivada del símbol del logotip (#6366f1). */
-  --color-nimbus-50: #eef2ff;
-  --color-nimbus-100: #e0e7ff;
-  --color-nimbus-200: #c7d2fe;
-  --color-nimbus-300: #a5b4fc;
-  --color-nimbus-400: #818cf8;
-  --color-nimbus-500: #6366f1;
-  --color-nimbus-600: #4f46e5;
-  --color-nimbus-700: #4338ca;
-  --color-nimbus-800: #3730a3;
-  --color-nimbus-900: #312e81;
-  --color-nimbus-950: #1e1b4b;
+  --color-brand: #6366f1;
+  --color-brand-soft: #e0e7ff;
+  --color-sky: #93c5fd;
+  --color-ink: #0f172a;
+  --color-ink-soft: #1e293b;
+  --color-muted: #64748b;
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-focus: #6366f1;
 }
 
 @layer base {
@@ -23,11 +20,15 @@
   }
 
   body {
-    @apply bg-slate-50 font-sans text-slate-900 antialiased;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-nimbus-600;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

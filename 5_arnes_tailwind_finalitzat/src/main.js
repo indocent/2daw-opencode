@@ -1,4 +1,4 @@
 import './style.css'
 
-// Punt d'entrada de JavaScript.
-// Les interaccions (menú mòbil i formulari) s'afegiran en una fase posterior.
+// Punt d'entrada compartit per les tres pàgines.
+// Els mòduls de menú i formulari s'afegiran quan es creïn les seccions.

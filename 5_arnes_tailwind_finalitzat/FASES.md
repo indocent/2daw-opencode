@@ -1,69 +1,69 @@
-# FASES · Construcció de la landing de Nimbus
+# FASES · Landing de Nimbus
 
-Onze fases d'una sessió cadascuna, de la base comuna al contingut, les pàgines legals, el tancament i l'auditoria. No s'inicia una fase fins que l'anterior compleix la seva acceptació; els detalls de contingut, estil i accessibilitat són a `SPEC.md`. Cada fase es tanca amb `npm run build`, `npm run validate` i `npm run screenshots`; la revisió visual és humana.
+Punt de partida: l'scaffold Vite + Tailwind ja existeix (`package.json`, `vite.config.js`, `src/main.js`, `src/style.css`, tres HTML buits i els scripts `dev`/`stop`). Cada fase és una sessió; no se n'ha d'endur més d'una.
 
-## Fase 1 · Base, capçalera i menú
-- **Objectiu:** deixar una base funcional amb estructura comuna, capçalera sticky, navegació d'escriptori i menú mòbil operatiu.
-- **Fitxers permesos:** `index.html`, `src/style.css`, `src/main.js`.
-- **Tasques:** 1) definir contenidor i ritme vertical comuns; 2) afegir enllaç de salt i capçalera amb logotip, navegació i CTA; 3) muntar botó i panell mòbil amb ARIA; 4) implementar obertura, tancament, Escape, retorn de focus i reset en escriptori; 5) revisar ordre de focus i amplada a 320 i 1440 px; 6) crear els destins buits de les àncores de navegació.
-- **Acceptació:** `npm run build` i `npm run validate` passen i, a 320 px, el menú s'obre i es tanca amb teclat sense desbordament.
+## Fase 1 · Base funcional i shell compartit
+- **Objectiu:** deixar les tres pàgines navegables amb capçalera, contingut buit i peu comuns.
+- **Fitxers permesos:** `index.html`, `legal/avis-legal.html`, `legal/privacitat.html`, `src/style.css`, `src/main.js`.
+- **Tasques:** 1) completar `lang`, títol, meta viewport i favicon a les tres pàgines; 2) crear skip link, header amb logotip, nav i CTA, i `main`; 3) crear peu amb logotip, eslògan, enllaços legals/contacte i copyright 2026; 4) afegir a `style.css` contenidor, tipografia, espaiat i estats bàsics d'enllaços i botons; 5) comprovar que tots els enllaços interns existeixen.
+- **Acceptació:** `npm run build` genera les tres pàgines i tots els enllaços interns responen sense 404; header i peu es veuen correctes a 320 i 1440 px.
 
-## Fase 2 · Hero
-- **Objectiu:** completar la primera pantalla amb el missatge, els CTAs, les xifres i la imatge del producte.
+## Fase 2 · Capçalera sticky i menú mòbil
+- **Objectiu:** fer operable la navegació en mòbil i donar estat visual a la capçalera en desplaçar-se.
+- **Fitxers permesos:** `index.html`, `legal/avis-legal.html`, `legal/privacitat.html`, `src/style.css`, `src/main.js`, `src/menu.js`.
+- **Tasques:** 1) afegir `#menu-toggle`, `#menu-mobil` i els `data-*` del SPEC; 2) amagar el panell a `lg` i mostrar el botó per sota; 3) implementar obertura, tancament, Esc, clic fora i clic en enllaç amb retorn de focus; 4) sincronitzar `aria-expanded` i `aria-controls`; 5) aplicar estat sticky i ombra via `data-scrolled`; 6) importar `menu.js` des de `main.js`.
+- **Acceptació:** amb teclat es pot obrir i tancar el menú, Esc tanca i retorna el focus, els enllaços tanquen el panell i `aria-expanded` canvia; funciona de 320 a 1023 px i el panell s'amaga a 1024 px.
+
+## Fase 3 · Hero
+- **Objectiu:** construir la primera secció de la landing amb el missatge i els CTA principals.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) crear la secció amb etiqueta, títol i text de suport; 2) afegir els dos botons; 3) maquetar les tres xifres; 4) incorporar una imatge local amb text alternatiu i comportament responsive; 5) ajustar la composició d'una a dues columnes.
-- **Acceptació:** a 320 i 1440 px es veuen tots els elements del hero, la imatge té `alt` i no hi ha desbordament.
+- **Tasques:** 1) crear la secció `#inici` amb etiqueta curta, `h1` i text de suport; 2) afegir els botons «Demana una demo» i «Veure funcions» amb àncores; 3) maquetar les tres xifres destacades; 4) inserir la imatge de producte des de `placehold.co` amb `alt` i dimensions; 5) adaptar l'espaiat i l'apilament a mòbil.
+- **Acceptació:** a 320, 768 i 1440 px la secció no desborda; els CTA porten a `#contacte` i `#funcions`; la imatge carrega i té text alternatiu.
 
-## Fase 3 · Funcions
-- **Objectiu:** presentar les tres capacitats principals en targetes clares.
+## Fase 4 · Funcions
+- **Objectiu:** presentar les tres capacitats del producte amb targetes clares.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) afegir títol i introducció; 2) crear tres targetes amb icona local, títol i descripció; 3) muntar la graella d'una a tres columnes; 4) unificar vores, espaiat i ombres de les targetes; 5) revisar la semàntica de la llista.
-- **Acceptació:** a `lg` hi ha exactament tres targetes en tres columnes; per sota, una columna i cap desbordament.
+- **Tasques:** 1) crear la secció `#funcions` amb títol i introducció; 2) afegir tres targetes amb títol i descripció de farciment; 3) incloure icones SVG en línia amb `aria-hidden`; 4) muntar la graella d'una a tres columnes; 5) ajustar l'ancoratge perquè el header sticky no tapi el títol.
+- **Acceptació:** es veuen exactament tres targetes, una columna per sota de 1024 px i tres columnes a partir de 1024 px; no hi ha icones externes i l'àncora deixa el títol visible.
 
-## Fase 4 · Preus
-- **Objectiu:** comparar tres plans i fer evident el recomanat.
+## Fase 5 · Preus
+- **Objectiu:** comparar els tres plans i destacar el recomanat.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) afegir títol i text introductori; 2) crear els tres plans amb nom, preu i característiques; 3) afegir un botó per pla; 4) destacar el central amb badge i vora, no només amb color; 5) muntar la graella d'una a tres columnes.
-- **Acceptació:** el pla recomanat s'identifica sense percebre el color i la graella passa d'una a tres columnes a `lg`.
+- **Tasques:** 1) crear la secció `#preus` amb títol i introducció; 2) afegir els plans Bàsic, Equip i Empresa amb preus del SPEC; 3) llistar característiques i CTA de cada pla; 4) destacar el pla central amb badge i vora; 5) igualar alçades i alineació en escriptori.
+- **Acceptació:** els tres plans mostren els preus correctes, el central és visualment el recomanat i no hi ha desbordament entre 320 i 1440 px.
 
-## Fase 5 · Testimoni
-- **Objectiu:** aportar credibilitat amb una cita breu i ben atribuïda.
+## Fase 6 · Testimoni
+- **Objectiu:** afegir una prova social breu i creïble.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) crear la secció i la cita; 2) afegir nom, càrrec i empresa; 3) incorporar un signe de cita decoratiu ocult a lectors; 4) centrar i limitar l'amplada del text; 5) comprovar contrast i lectura a 320 px.
-- **Acceptació:** la cita és semàntica, l'atribució és visible i el conjunt compleix contrast AA a 320 px.
+- **Tasques:** 1) crear la secció `#testimoni`; 2) marcar la cita amb `blockquote`; 3) afegir nom, càrrec i empresa amb `figcaption`; 4) aplicar estil de targeta amb contrast suficient; 5) revisar l'ancoratge des del menú.
+- **Acceptació:** la cita és semàntica, es llegeix amb contrast AA i l'enllaç «Testimoni» del menú hi arriba sense quedar tapada.
 
-## Fase 6 · Contacte: estructura
-- **Objectiu:** deixar preparada la secció de contacte i el formulari accessible, encara sense comportament.
+## Fase 7 · Contacte: estructura
+- **Objectiu:** deixar el formulari complet i etiquetat, encara sense comportament.
 - **Fitxers permesos:** `index.html`, `src/style.css`.
-- **Tasques:** 1) afegir títol i text de suport; 2) crear els camps de nom, correu i missatge amb etiquetes, `autocomplete` i obligatorietat; 3) reservar els missatges d'error i la zona d'estat; 4) afegir la nota de privacitat i el botó d'enviament; 5) revisar etiquetes i ordre de tabulació.
-- **Acceptació:** tots els camps tenen etiqueta associada i existeixen les zones d'error i estat, buides abans d'enviar.
+- **Tasques:** 1) crear la secció `#contacte` amb títol i text; 2) muntar els camps nom, correu i missatge amb `label` associada; 3) afegir la nota de privacitat enllaçada; 4) crear `#form-estat` buit amb `role="status"`; 5) afegir el botó d'enviament i el layout responsive.
+- **Acceptació:** cada camp té etiqueta associada, la nota enllaça a `legal/privacitat.html`, `#form-estat` existeix buit i el formulari no desborda a 320 px.
 
-## Fase 7 · Formulari: validació
-- **Objectiu:** validar el formulari i mostrar una confirmació sense enviar ni desar dades.
-- **Fitxers permesos:** `index.html`, `src/main.js`, `src/style.css`.
-- **Tasques:** 1) interceptar l'enviament; 2) validar els camps sense espais sobrants; 3) mostrar errors en línia i connectar-los amb ARIA; 4) enfocar el primer camp incorrecte; 5) mostrar i netejar la confirmació, sense xarxa ni emmagatzematge.
-- **Acceptació:** un enviament invàlid bloqueja i enfoca el primer error; un de vàlid mostra confirmació i no genera cap petició.
+## Fase 8 · Contacte: validació i confirmació
+- **Objectiu:** validar el formulari en client i confirmar l'enviament simulat.
+- **Fitxers permesos:** `src/form.js`, `src/main.js`, `index.html`, `src/style.css`.
+- **Tasques:** 1) validar nom, correu i missatge amb els mínims del SPEC; 2) mostrar errors en línia amb `aria-invalid` i `aria-describedby`; 3) bloquejar l'enviament real i evitar `fetch` i emmagatzematge; 4) enfocar el primer camp invàlid; 5) mostrar confirmació a `#form-estat` i netejar errors en editar; 6) importar `form.js` des de `main.js`.
+- **Acceptació:** un enviament invàlid mostra els errors i el focus al primer camp; un de vàlid mostra la confirmació; la pestanya Network no registra cap petició i no es desa res.
 
-## Fase 8 · Avís legal
-- **Objectiu:** publicar l'avís legal amb una capçalera simplificada i contingut llegible.
-- **Fitxers permesos:** `avis-legal.html`, `src/style.css`.
-- **Tasques:** 1) completar capçalera, títol i descripció de la pàgina; 2) afegir una capçalera simplificada amb retorn; 3) redactar els cinc blocs legals; 4) afegir data de revisió; 5) aplicar estils de text llarg i revisar 320 px.
-- **Acceptació:** la pàgina compila, mostra els cinc blocs i no té desbordament a 320 px.
+## Fase 9 · Pàgines legals
+- **Objectiu:** completar l'avís legal i la política de privacitat enllaçats.
+- **Fitxers permesos:** `legal/avis-legal.html`, `legal/privacitat.html`, `src/style.css`.
+- **Tasques:** 1) redactar les seccions de l'avís legal; 2) redactar les seccions de privacitat; 3) afegir l'enllaç de tornada a l'inici; 4) mantenir capçalera i peu coherents amb la landing; 5) revisar títols i metadades de cada pàgina.
+- **Acceptació:** les dues pàgines contenen totes les seccions del SPEC, s'hi arriba des del peu i des de la nota del formulari, i apareixen al `dist/` del build.
 
-## Fase 9 · Política de privacitat
-- **Objectiu:** publicar la política de privacitat i connectar-la amb l'avís legal.
-- **Fitxers permesos:** `privacitat.html`, `src/style.css`.
-- **Tasques:** 1) completar capçalera, títol i descripció; 2) reutilitzar la capçalera simplificada; 3) redactar els blocs de responsable, dades, finalitat, base, conservació, drets i cookies; 4) afegir data de revisió; 5) enllaçar amb l'avís legal.
-- **Acceptació:** la pàgina compila, mostra tots els blocs i l'enllaç a l'avís legal resol sense error.
-
-## Fase 10 · Peu i enllaços
-- **Objectiu:** tancar les tres pàgines amb el peu complet i tots els enllaços connectats.
-- **Fitxers permesos:** `index.html`, `avis-legal.html`, `privacitat.html`, `src/style.css`.
-- **Tasques:** 1) crear el peu amb logotip, eslògan, contacte, legals i copyright; 2) afegir-lo a les tres pàgines; 3) enllaçar la nota de privacitat del formulari; 4) afegir retorns a la landing des de les legals; 5) verificar totes les àncores i enllaços.
-- **Acceptació:** el peu apareix a les tres pàgines i cap enllaç intern ni àncora queda sense destí.
+## Fase 10 · Accessibilitat, responsive i moviment
+- **Objectiu:** polir l'experiència en tots els breakpoints sense afegir funcionalitats.
+- **Fitxers permesos:** tots els HTML, `src/style.css`, `src/menu.js`, `src/form.js`, `src/main.js`.
+- **Tasques:** 1) revisar 320, 768 i 1440 px buscant desbordaments; 2) assegurar focus visible i contrast AA; 3) ordenar headings i landmarks amb un sol `h1` per pàgina; 4) revisar `alt`, etiquetes i atributs ARIA; 5) respectar `prefers-reduced-motion` i limitar transicions a 150–250 ms; 6) corregir els defectes trobats.
+- **Acceptació:** no hi ha scroll horitzontal entre 320 i 1440 px, tota la pàgina és operable amb teclat amb focus visible i cada pàgina té un sol `h1`.
 
 ## Fase 11 · Validació final
-- **Objectiu:** auditar el conjunt acabat sense afegir funcionalitats ni contingut nou.
-- **Fitxers permesos:** cap fitxer font; només lectura, execució i artefactes de validació.
-- **Tasques:** 1) executar `npm run build` i `npm run validate` i obrir preview; 2) comprovar les cinc amplades i l'absència d'overflow; 3) provar menú i formulari amb teclat; 4) revisar accessibilitat, contrast i focus; 5) verificar enllaços, 404 i consola; 6) executar `npm run screenshots -- --widths 320,375,768,1024,1440`.
-- **Acceptació:** la checklist completa (build, amplades, teclat, accessibilitat, enllaços i consola) passa sense cap fallada; qualsevol fallada es corregeix a la fase d'origen.
+- **Objectiu:** verificar el lliurament complet sense introduir funcionalitats noves.
+- **Fitxers permesos:** cap de nou; només correccions puntuals si la validació detecta un defecte.
+- **Tasques:** 1) fer `npm ci` i `npm run build` des de zero; 2) servir `dist/` amb `npm run preview` i recórrer tots els enllaços; 3) provar menú i formulari només amb teclat; 4) comprovar Network i consola del navegador; 5) capturar les tres pàgines a 320, 768 i 1440 px; 6) repassar la llista d'acceptació del SPEC.
+- **Acceptació:** `npm ci && npm run build` acaba sense errors, les tres pàgines es generen, no hi ha enllaços trencats ni errors de consola i es compleixen tots els criteris del SPEC.

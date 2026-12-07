@@ -46,7 +46,7 @@ Amb **Build**:
 ```
 Crea SPEC.md a l'arrel. Llegeix ENCARREC.md i mockup.svg abans de començar. No toquis cap altre fitxer.
 
-Màxim 90 línies. Destil·la l'encàrrec; no el copiïs sencer. Inclou:
+Màxim 80 línies. Destil·la l'encàrrec; no el copiïs sencer. Inclou:
 - les pàgines que s'han de generar
 - les seccions de cada pàgina i l'ordre
 - els ids i atributs data-* que faran servir els scripts
@@ -58,7 +58,7 @@ Màxim 90 línies. Destil·la l'encàrrec; no el copiïs sencer. Inclou:
 No escriguis HTML ni CSS. Retorna un resum de 5 línies.
 ```
 
-Comprovació: llegeix SPEC.md, té menys de 90 línies, inclou les tres pàgines, ids amb noms correctes, accessibilitat, sense URLS externes, cap bloc de HTML o CSS.
+Comprovació: llegeix SPEC.md, té menys de 80 línies, inclou les tres pàgines, ids amb noms correctes, accessibilitat, sense URLS externes, cap bloc de HTML o CSS.
 
 Dubtes?
 
@@ -107,7 +107,7 @@ Amb **Build**:
 ```
 Crea FASES.md a l'arrel. Llegeix ENCARREC.md i SPEC.md, i mira l'scaffold que ja existeix. No toquis cap altre fitxer.
 
-Divideix la construcció de la landing en un màxim de 12 fases ordenades. Màxim 100 línies.
+Divideix la construcció del projecte en un màxim de 12 fases ordenades. Màxim 100 línies.
 
 Cada fase ha de tenir:
 - objectiu;
@@ -117,7 +117,7 @@ Cada fase ha de tenir:
 
 Les fases han de ser petites, sense solapament i pensades per fer-se una per sessió. La primera ha de deixar una base funcional i l'última ha de ser de validació final, sense funcionalitats noves.
 
-No repeteixis SPEC.md ni escriguis codi. Retorna un resum de 10 línies amb les fases que has creat i per què les has ordenat així.
+No repeteixis SPEC.md ni escriguis codi. Retorna un resum de 15 línies amb les fases que has creat i per què les has ordenat així.
 ```
 
 Comprovació:
