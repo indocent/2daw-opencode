@@ -18,6 +18,7 @@ Com quedarà l'arnès:
 * FASES.md: la construcció del projecte en fases de treball ordenades, tancades i verificables. No explica el producte ni el disseny. Defineix en quin ordre es construeix, què es pot tocar a cada fase i quan es pot considerar acabada.
 * AGENTS.md amb les normes de com funcionarà l'arnès.
 * Scripts per revisar els resultats. El model llegeix text; la persona mira les imatges.
+* Un agent especilitat en fer les diferents fases.
 * Comandes /fase, /arregla i /qa.
 
 ## Prompts
@@ -79,7 +80,7 @@ Recorda, git add & git commit abans d'avançar.
 Amb **Build**:
 
 ```
-Llegeix SPEC.md i crea un scaffold Vite 8.4.1 + Tailwind 4.3.5 multi-pàgina dins d'una subcarpeta projecte. Crea l'style.css, el main.js i la paleta. Executa npm install i npm run build.
+Llegeix SPEC.md i crea un scaffold Vite 8.4.1 + Tailwind 4.3.5 multi-pàgina. Crea l'style.css, el main.js i la paleta. Executa npm install i npm run build.
 
 No facis cap secció ni modifiquis cap fitxer existent.
 ```
@@ -91,7 +92,7 @@ Comprovació:
 * No s'han tocat ENCARREC.md, SPECS.md, mockup.svg, opencode.json ni public/.
 * La paleta inclou els color principal del logotip.
 
-Executar `npm run dev` si vols des de la consola d'opencode escrivit **!** abans. 
+Executar `npm run dev` si vols des de la consola d'opencode escrivint **!** abans. 
 
 Amb **Build**, per simplificar-nos la vida quan treballem des de dins d'opencode:
 

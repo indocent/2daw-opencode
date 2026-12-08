@@ -1,35 +1,6 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "model": "opencode/big-pickle",
-    "permissions": [
-        {
-            "action": "read",
-            "resource": ".opencode/keys/*",
-            "effect": "deny"
-        }
-    ],
-    "policies": [
-        {
-            "action": "provider.use",
-            "resource": "*",
-            "effect": "deny"
-        },
-        {
-            "action": "provider.use",
-            "resource": "deepseek",
-            "effect": "allow"
-        },
-        {
-            "action": "provider.use",
-            "resource": "opencode",
-            "effect": "allow"
-        },
-        {
-            "action": "provider.use",
-            "resource": "google",
-            "effect": "allow"
-        }
-    ],
     "providers": {
         "opencode": {
             "settings": {
@@ -45,9 +16,9 @@
                 "chunkTimeout": 600000
             }
         },
-        "google": {
+        "openrouter": {
             "settings": {
-                "apiKey": "{file:.opencode/keys/gemini-key.txt}",
+                "apiKey": "{file:.opencode/keys/openrouter-key.txt}",
                 "timeout": 900000,
                 "chunkTimeout": 600000
             }
