@@ -2,11 +2,11 @@
 
 Materials d'inici ràpid per aprendre a treballar amb OpenCode. Referència: <https://opencode.ai/docs/>
 
-## Opencode
+## OpenCode
 
-Instal·lar opencode CLI: https://opencode.ai/docs/
+Instal·lar OpenCode CLI: <https://opencode.ai/docs/>
 
 ## Providers
 
-* opencode zen: https://opencode.ai/console/models
-* openrouter: https://openrouter.ai
+* OpenCode Console (ZEN): <https://opencode.ai/console/models>
+* OpenRouter: <https://openrouter.ai>
